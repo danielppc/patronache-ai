@@ -89,6 +89,9 @@
     .sidebar-lesson.completed .lesson-dot { background: var(--success); }
     .sidebar-lesson.locked { opacity: 0.45; cursor: not-allowed; }
     .lesson-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+    .lesson-lock { font-size: 11px; line-height: 1; flex-shrink: 0; opacity: 0.65; }
+    .course-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(6px); background: var(--dark); color: #fff; padding: 0.7rem 1.15rem; border-radius: 10px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 12px 34px rgba(15,23,42,0.32); z-index: 9999; opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+    .course-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .sidebar-lesson.active .lesson-dot { background: var(--primary); }
     .lesson-check { color: var(--success); font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
 
@@ -2821,7 +2824,7 @@ const moduleTrainerNotes = {
 // STATE
 // ─────────────────────────────────────────
 const STORAGE_KEY = 'invata_ai_progress';
-const PREVIEW_UNLOCK_ALL_LESSONS = true;
+const PREVIEW_UNLOCK_ALL_LESSONS = false;
 const fallbackStorage = {};
 function storageGet(key) {
   try { return window.localStorage.getItem(key); }
@@ -2862,6 +2865,28 @@ function isModuleUnlocked(moduleIndex) {
   return prev.lessons.every(l => isCompleted(l.id));
 }
 
+// Lesson unlock: a lesson opens when the previous lesson (in the full sequence) is complete.
+// The first lesson is always open; completed lessons stay open for review.
+function isLessonUnlocked(id) {
+  if (PREVIEW_UNLOCK_ALL_LESSONS) return true;
+  const all = getAllLessons();
+  const idx = all.findIndex(l => l.id === id);
+  if (idx <= 0) return true;
+  if (isCompleted(id)) return true;
+  return isCompleted(all[idx - 1].id);
+}
+
+let _courseToastTimer;
+function courseToast(msg) {
+  let el = document.getElementById('course-toast');
+  if (!el) { el = document.createElement('div'); el.id = 'course-toast'; el.className = 'course-toast'; document.body.appendChild(el); }
+  el.textContent = msg;
+  requestAnimationFrame(() => el.classList.add('show'));
+  clearTimeout(_courseToastTimer);
+  _courseToastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function lockedLessonMsg() { courseToast('🔒 Termină lecția anterioară ca s-o deblochezi.'); }
+
 // ─────────────────────────────────────────
 // RENDER SIDEBAR
 // ─────────────────────────────────────────
@@ -2887,10 +2912,10 @@ function buildSidebar() {
         ${mod.lessons.map((l, li) => {
           const done = isCompleted(l.id);
           const active = l.id === currentLessonId;
-          const locked = !unlocked;
+          const locked = !isLessonUnlocked(l.id);
           return `<div class="sidebar-lesson ${done ? 'completed' : ''} ${active ? 'active' : ''} ${locked ? 'locked' : ''}"
-            onclick="${locked ? '' : `openLesson('${l.id}')`}">
-            ${done ? '<span class="lesson-check">✓</span>' : '<div class="lesson-dot"></div>'}
+            onclick="${locked ? 'lockedLessonMsg()' : `openLesson('${l.id}')`}">
+            ${done ? '<span class="lesson-check">✓</span>' : (locked ? '<span class="lesson-lock">🔒</span>' : '<div class="lesson-dot"></div>')}
             ${l.title}
           </div>`;
         }).join('')}
@@ -2936,6 +2961,7 @@ function buildDashboard() {
 function openLesson(lessonId) {
   const lesson = getAllLessons().find(l => l.id === lessonId);
   if (!lesson) return;
+  if (!isLessonUnlocked(lessonId)) { lockedLessonMsg(); return; }
   currentLessonId = lessonId;
   storageSet('invata_ai_last_lesson', lessonId);
 
