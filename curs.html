@@ -328,10 +328,10 @@
     .lesson-body code { background: var(--light); border: 1px solid var(--border); padding: 0.1rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Menlo, Monaco, monospace; font-size: 0.85em; color: var(--primary); }
     .diagnostic-card { background: white; border: 1.5px solid #e2e8f0; border-radius: 9px; padding: 1rem 1.25rem; margin: 0.75rem 0; }
     .diagnostic-prompt { font-style: italic; color: var(--text); margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6; }
-    .diagnostic-card details rezumat { font-size: 0.78rem; font-weight: 700; color: #ea580c; cursor: pointer; padding: 0.4rem 0; list-style: none; display: flex; align-items: center; gap: 0.5rem; user-select: none; }
-    .diagnostic-card details rezumat::-webkit-details-marker { display: none; }
-    .diagnostic-card details rezumat::before { content: '▶'; font-size: 0.55rem; transition: transform 0.2s; color: #ea580c; }
-    .diagnostic-card details[open] rezumat::before { transform: rotate(90deg); }
+    .diagnostic-card details summary { font-size: 0.78rem; font-weight: 700; color: #ea580c; cursor: pointer; padding: 0.4rem 0; list-style: none; display: flex; align-items: center; gap: 0.5rem; user-select: none; }
+    .diagnostic-card details summary::-webkit-details-marker { display: none; }
+    .diagnostic-card details summary::before { content: '▶'; font-size: 0.55rem; transition: transform 0.2s; color: #ea580c; }
+    .diagnostic-card details[open] summary::before { transform: rotate(90deg); }
     .diagnostic-card details ul { margin: 0.5rem 0 0.25rem; padding-left: 1.25rem; font-size: 0.875rem; color: var(--text); line-height: 1.65; }
     .diagnostic-card details li { margin-bottom: 0.3rem; }
     .lesson-body ol { padding-left: 1.5rem; margin-bottom: 1rem; }
@@ -749,7 +749,7 @@ const curriculum = [
             <div class="diagnostic-card">
               <div class="diagnostic-prompt">„Ajută-mă cu prezentarea."</div>
               <details>
-                <rezumat>Ce lipsește?</rezumat>
+                <summary>Ce lipsește?</summary>
                 <ul>
                   <li>Despre ce e prezentarea?</li>
                   <li>Pentru cine — board, echipă, client?</li>
@@ -761,7 +761,7 @@ const curriculum = [
             <div class="diagnostic-card">
               <div class="diagnostic-prompt">„Scrie un email."</div>
               <details>
-                <rezumat>Ce lipsește?</rezumat>
+                <summary>Ce lipsește?</summary>
                 <ul>
                   <li>Cui îi scrii?</li>
                   <li>Despre ce subiect?</li>
@@ -773,7 +773,7 @@ const curriculum = [
             <div class="diagnostic-card">
               <div class="diagnostic-prompt">„Dă-mi idei."</div>
               <details>
-                <rezumat>Ce lipsește?</rezumat>
+                <summary>Ce lipsește?</summary>
                 <ul>
                   <li>Tot. Nu e clar: idei despre ce, pentru cine, în ce context, câte, cât de îndrăznețe.</li>
                   <li>Rezultatul va fi 5 idei medii pe un subiect ales aleatoriu.</li>
