@@ -2,7 +2,7 @@
 // which triggers the welcome+nurture automation (delivers the PDF).
 // Env: MAILERLITE_API_KEY (required), MAILERLITE_GROUP_ID (optional — skips name lookup).
 const API = 'https://connect.mailerlite.com/api';
-const GROUP_NAME = 'Lead magnet — 50 prompturi';
+const GROUP_NAME = 'Exit Intent Pop Up';
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function json(code, body) {
@@ -38,8 +38,7 @@ exports.handler = async (event) => {
       const target = norm(GROUP_NAME);
       const g =
         groups.find((x) => norm(x.name) === target) ||
-        groups.find((x) => norm(x.name).includes('prompturi')) ||
-        groups.find((x) => norm(x.name).includes('lead magnet'));
+        groups.find((x) => norm(x.name).includes('exit intent'));
       if (!g) return json(500, { ok: false, error: 'Grupul nu a fost găsit.', groups: groups.map((x) => x.name) });
       groupId = g.id;
     }
