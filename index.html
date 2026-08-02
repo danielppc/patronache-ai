@@ -1431,5 +1431,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
   if(document.readyState!=='loading')start();else document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
+
+<script>
+  // GA4: purchase intent — fire begin_checkout when a visitor heads to Polar checkout
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="https://buy.polar.sh"]') : null;
+    if (!a) return;
+    try {
+      gtag('event', 'begin_checkout', {
+        currency: 'RON',
+        value: 199,
+        items: [{ item_id: 'curs-invata-ai', item_name: 'Curs Învață AI', price: 199 }]
+      });
+    } catch (err) {}
+  }, true);
+</script>
 </body>
 </html>
