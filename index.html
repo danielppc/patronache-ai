@@ -1301,5 +1301,135 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
       .catch(function () { /* fără sesiune — pagina rămâne în modul vizitator */ });
   })();
 </script>
+
+<!-- ============ Exit-intent lead-magnet popup ============ -->
+<style>
+  #iep-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.58);padding:20px;font-family:'Inter',system-ui,sans-serif}
+  #iep-overlay.open{display:flex}
+  .iep-modal{position:relative;background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(15,23,42,.4);padding:34px 32px 26px;max-width:430px;width:100%;text-align:center}
+  .iep-close{position:absolute;top:14px;right:16px;width:30px;height:30px;border:none;background:#f1f5f9;border-radius:8px;color:#64748b;font-size:18px;line-height:1;cursor:pointer}
+  .iep-close:hover{background:#e2e8f0}
+  .iep-head{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:16px}
+  .iep-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(120deg,#2563eb,#7c3aed);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .iep-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .iep-eyebrow{display:inline-block;background:#ede9fe;color:#6d28d9;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:50px}
+  .iep-modal h2{font-size:24px;font-weight:900;color:#0f172a;letter-spacing:-.5px;line-height:1.2;margin:0 0 10px}
+  .iep-sub{font-size:14.5px;color:#64748b;line-height:1.6;margin:0 0 22px}
+  .iep-field{width:100%;padding:13px 15px;border:1.5px solid #e2e8f0;border-radius:11px;font-size:15px;font-family:inherit;color:#1e293b;margin:0 0 10px}
+  .iep-field:focus{outline:none;border-color:#1e40af;box-shadow:0 0 0 3px #dbeafe}
+  .iep-field.err{border-color:#dc2626;box-shadow:0 0 0 3px #fee2e2}
+  .iep-cta{width:100%;padding:14px;border:none;border-radius:11px;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer}
+  .iep-cta:disabled{opacity:.7;cursor:wait}
+  .iep-err{display:none;color:#dc2626;font-size:13px;margin:8px 2px 0}
+  .iep-decline{display:inline-block;margin-top:14px;font-size:13px;color:#94a3b8;background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .iep-success{display:none}
+  .iep-check{width:56px;height:56px;border-radius:50%;background:#dcfce7;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .iep-check svg{width:30px;height:30px;stroke:#16a34a;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  #iep-overlay.done .iep-form{display:none}
+  #iep-overlay.done .iep-success{display:block}
+  @media (max-width:600px){#iep-overlay{align-items:flex-end;padding:0}.iep-modal{max-width:none;border-radius:22px 22px 0 0;padding:30px 22px 24px}}
+</style>
+<div id="iep-overlay" role="dialog" aria-modal="true" aria-label="50 de prompturi gratuite">
+  <div class="iep-modal">
+    <button class="iep-close" type="button" aria-label="Închide">&times;</button>
+    <div class="iep-form">
+      <div class="iep-head">
+        <span class="iep-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+        <span class="iep-eyebrow">Gratuit</span>
+      </div>
+      <h2>Stai puțin — ia pachetul de 50 de prompturi</h2>
+      <p class="iep-sub">Prompturi gata de folosit pentru email, ședințe, rapoarte și research — în română. Ți le trimit pe email, gratuit.</p>
+      <form id="iep-formEl" novalidate>
+        <input id="iep-email" class="iep-field" type="email" placeholder="Adresa ta de email" autocomplete="email" required>
+        <button id="iep-cta" class="iep-cta" type="submit">Trimite-mi pachetul</button>
+      </form>
+      <div class="iep-err" id="iep-err"></div>
+      <button class="iep-decline" type="button">Nu, mulțumesc</button>
+    </div>
+    <div class="iep-success">
+      <span class="iep-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h2>Gata! Verifică-ți emailul</h2>
+      <p class="iep-sub">Ți-am trimis pachetul de 50 de prompturi. Dacă nu-l vezi în câteva minute, caută și în <strong>Spam</strong>.</p>
+      <button class="iep-decline" type="button">Închide</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var ENABLED = false;            // master switch: flip to true after API key is set + tested
+  var TEST = /[?&]popup=1/.test(location.search);
+  if (!ENABLED && !TEST) return;
+
+  var SUB_KEY='ia_pack_subscribed', DIS_KEY='ia_pack_dismiss_until', shown=false;
+  var overlay=document.getElementById('iep-overlay');
+  var emailEl=document.getElementById('iep-email');
+  var ctaEl=document.getElementById('iep-cta');
+  var errEl=document.getElementById('iep-err');
+
+  function handled(){
+    try{
+      if(localStorage.getItem(SUB_KEY)) return true;
+      var u=parseInt(localStorage.getItem(DIS_KEY)||'0',10); if(u&&Date.now()<u) return true;
+      if(sessionStorage.getItem('ia_pack_seen')) return true;
+    }catch(e){}
+    if(document.body.classList.contains('member')) return true;   // buyers/members
+    return false;
+  }
+  function show(){
+    if(shown||(!TEST&&handled())) return;
+    shown=true; try{sessionStorage.setItem('ia_pack_seen','1');}catch(e){}
+    overlay.classList.add('open');
+    setTimeout(function(){try{emailEl.focus();}catch(e){}},60);
+    try{gtag('event','exit_popup_shown',{event_category:'lead_magnet'});}catch(e){}
+  }
+  function hide(dismiss){
+    overlay.classList.remove('open');
+    if(dismiss){try{localStorage.setItem(DIS_KEY,String(Date.now()+30*864e5));}catch(e){}}
+  }
+  function showErr(m){errEl.textContent=m;errEl.style.display='block';}
+
+  overlay.querySelector('.iep-close').addEventListener('click',function(){hide(true);});
+  overlay.addEventListener('click',function(e){if(e.target===overlay)hide(true);});
+  [].forEach.call(overlay.querySelectorAll('.iep-decline'),function(b){b.addEventListener('click',function(){hide(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))hide(true);});
+
+  document.getElementById('iep-formEl').addEventListener('submit',function(e){
+    e.preventDefault();
+    errEl.style.display='none'; emailEl.classList.remove('err');
+    var email=(emailEl.value||'').trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){emailEl.classList.add('err');emailEl.focus();return;}
+    ctaEl.disabled=true; ctaEl.textContent='Se trimite…';
+    fetch('/.netlify/functions/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:'exit_popup'})})
+      .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};},function(){return{ok:false,d:{}};});})
+      .then(function(res){
+        if(res.ok&&res.d&&res.d.ok){
+          try{localStorage.setItem(SUB_KEY,'1');}catch(e){}
+          try{gtag('event','generate_lead',{event_category:'lead_magnet',method:'exit_popup'});}catch(e){}
+          overlay.classList.add('done');
+        }else{
+          ctaEl.disabled=false; ctaEl.textContent='Trimite-mi pachetul';
+          showErr((res.d&&res.d.error)||'Ceva n-a mers. Încearcă din nou.');
+        }
+      })
+      .catch(function(){ctaEl.disabled=false;ctaEl.textContent='Trimite-mi pachetul';showErr('Verifică conexiunea și încearcă din nou.');});
+  });
+
+  function armDesktop(){document.addEventListener('mouseout',function(e){if(e.clientY<=0&&!e.relatedTarget)show();});}
+  function armMobile(){
+    setTimeout(show,25000);
+    window.addEventListener('scroll',function(){
+      var sc=window.scrollY||document.documentElement.scrollTop;
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      if(h>0&&sc/h>0.55)show();
+    },{passive:true});
+  }
+  function start(){
+    if(TEST){show();return;}
+    var mobile=window.matchMedia&&window.matchMedia('(max-width:768px)').matches;
+    setTimeout(mobile?armMobile:armDesktop,5000);
+  }
+  if(document.readyState!=='loading')start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
 </body>
 </html>
