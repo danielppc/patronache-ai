@@ -26,14 +26,21 @@ exports.handler = async (event) => {
   const H = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Accept: 'application/json' };
 
   try {
-    // Resolve the group id (env override, else look up by name)
+    // Resolve the group id (env override, else look up by name — robust to dash/case)
     let groupId = process.env.MAILERLITE_GROUP_ID;
     if (!groupId) {
       const gr = await fetch(API + '/groups?limit=100', { headers: H });
       if (!gr.ok) return json(502, { ok: false, error: 'Nu am putut verifica grupul.' });
       const gd = await gr.json();
-      const g = (gd.data || []).find((x) => x.name === GROUP_NAME);
-      if (!g) return json(500, { ok: false, error: 'Grupul nu a fost găsit.' });
+      const groups = gd.data || [];
+      // normalize: lowercase, unify every dash variant to "-", collapse spaces
+      const norm = (s) => (s || '').toLowerCase().replace(/[‒-―−]/g, '-').replace(/\s+/g, ' ').trim();
+      const target = norm(GROUP_NAME);
+      const g =
+        groups.find((x) => norm(x.name) === target) ||
+        groups.find((x) => norm(x.name).includes('prompturi')) ||
+        groups.find((x) => norm(x.name).includes('lead magnet'));
+      if (!g) return json(500, { ok: false, error: 'Grupul nu a fost găsit.', groups: groups.map((x) => x.name) });
       groupId = g.id;
     }
 
