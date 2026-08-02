@@ -39,7 +39,7 @@ exports.handler = async (event) => {
       const g =
         groups.find((x) => norm(x.name) === target) ||
         groups.find((x) => norm(x.name).includes('exit intent'));
-      if (!g) return json(500, { ok: false, error: 'Grupul nu a fost găsit.', groups: groups.map((x) => x.name) });
+      if (!g) return json(500, { ok: false, error: 'Grupul nu a fost găsit.' });
       groupId = g.id;
     }
 
