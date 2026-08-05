@@ -12,6 +12,7 @@
       ad_storage: 'granted', ad_user_data: 'granted',
       ad_personalization: 'granted', analytics_storage: 'granted'
     });
+    try { window.dispatchEvent(new Event('ia-consent-granted')); } catch (e) {}
     hide();
   }
   function deny() {

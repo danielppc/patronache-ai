@@ -36,6 +36,23 @@
     } catch (e) {}
   </script>
   <script src="/consent.js" defer></script>
+  <!-- Meta Pixel — consent-gated: nothing loads until the visitor accepts cookies -->
+  <script>
+    (function () {
+      var PIXEL_ID = '27806347529023298';
+      var started = false;
+      function initMetaPixel() {
+        if (started) return; started = true;
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', PIXEL_ID);
+        fbq('track', 'PageView');
+      }
+      // fires custom events only if the pixel has been initialised (i.e. consent granted)
+      window.iaMetaTrack = function (ev, params) { try { if (started && window.fbq) fbq('track', ev, params || {}); } catch (e) {} };
+      try { if (localStorage.getItem('ia_consent') === 'granted') initMetaPixel(); } catch (e) {}
+      window.addEventListener('ia-consent-granted', initMetaPixel);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <!-- MailerLite Universal -->
@@ -1405,6 +1422,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
         if(res.ok&&res.d&&res.d.ok){
           try{localStorage.setItem(SUB_KEY,'1');}catch(e){}
           try{gtag('event','generate_lead',{event_category:'lead_magnet',method:'exit_popup'});}catch(e){}
+          try{if(window.iaMetaTrack)window.iaMetaTrack('Lead',{content_name:'50 prompturi'});}catch(e){}
           overlay.classList.add('done');
         }else{
           ctaEl.disabled=false; ctaEl.textContent='Trimite-mi pachetul';
@@ -1444,6 +1462,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
         items: [{ item_id: 'curs-invata-ai', item_name: 'Curs Învață AI', price: 199 }]
       });
     } catch (err) {}
+    try { if (window.iaMetaTrack) window.iaMetaTrack('InitiateCheckout', { currency: 'RON', value: 199 }); } catch (e2) {}
   }, true);
 </script>
 </body>
