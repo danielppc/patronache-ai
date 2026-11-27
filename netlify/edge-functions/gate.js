@@ -47,4 +47,5 @@ export default async (request, context) => {
   return context.next();
 };
 
-export const config = { path: '/curs.html' };
+// Acoperă și varianta fără extensie (Netlify servește /curs.html și la /curs, /curs/).
+export const config = { path: ['/curs', '/curs.html', '/curs/'] };
