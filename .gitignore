@@ -18,3 +18,7 @@ exports/
 # Logs
 *.log
 LAUNCH-STATE.md
+
+# Internal planning docs (keep local)
+email-flow-mailerlite.md
+newsletter-plan.md
