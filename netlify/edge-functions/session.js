@@ -1,5 +1,5 @@
 // Verifică (fără efecte secundare) dacă vizitatorul are cookie de acces valid.
-// Folosit de landing ca să arate „Continuă cursul" în loc de „Cumpără" cumpărătorilor.
+// Folosit de landing ca să arate „Continuă cursul" celor care au deja acces.
 
 async function hmacHex(message, secret) {
   const enc = new TextEncoder();
