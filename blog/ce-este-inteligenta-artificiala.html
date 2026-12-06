@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ce este inteligența artificială? Explicat simplu, pe înțelesul tuturor | Învață AI</title>
+  <meta name="description" content="Ce este inteligența artificială (AI), explicat simplu în română: ce e de fapt, cum funcționează, ce poate și ce nu poate face — și unde o folosești deja fără să-ți dai seama.">
+  <link rel="canonical" href="https://invata-ai.com/blog/ce-este-inteligenta-artificiala.html">
+  <meta property="og:title" content="Ce este inteligența artificială? Explicat simplu">
+  <meta property="og:description" content="Fără jargon, în 10 minute: ce e AI-ul cu adevărat, cum funcționează, ce poate și ce nu poate face, și unde îl folosești deja.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://invata-ai.com/blog/ce-este-inteligenta-artificiala.html">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:image" content="https://invata-ai.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://invata-ai.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Ce este inteligența artificială? Explicat simplu, pe înțelesul tuturor",
+    "description": "Fără jargon, în 10 minute: ce e AI-ul cu adevărat, cum funcționează, ce poate și ce nu poate face, și unde îl folosești deja.",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "ro",
+    "author": { "@type": "Person", "name": "Daniel Lupu" },
+    "publisher": { "@type": "Organization", "name": "Învață AI", "url": "https://invata-ai.com" },
+    "image": "https://invata-ai.com/og-image.png",
+    "mainEntityOfPage": "https://invata-ai.com/blog/ce-este-inteligenta-artificiala.html"
+  }
+  </script>
+  <!-- Consent Mode v2 — implicit refuzat până la alegerea utilizatorului -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (localStorage.getItem('ia_consent') === 'granted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted', ad_user_data: 'granted',
+          ad_personalization: 'granted', analytics_storage: 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script src="/consent.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --primary: #1e40af; --dark: #0f172a; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --light: #f8fafc; --accent: #7c3aed; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.75; background: #fff; }
+    nav { border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 10; }
+    .nav-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo img { height: 30px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+    article { max-width: 760px; margin: 0 auto; padding: 3.5rem 2rem 4rem; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    h1 { font-size: 2.2rem; font-weight: 900; color: var(--dark); letter-spacing: -1px; line-height: 1.2; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.45rem; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; margin: 2.5rem 0 1rem; }
+    p, li { font-size: 1.02rem; margin-bottom: 1.1rem; }
+    ul, ol { padding-left: 1.4rem; margin-bottom: 1.1rem; }
+    li { margin-bottom: 0.4rem; }
+    a { color: var(--primary); }
+    strong { color: var(--dark); }
+    .prompt-box { background: var(--light); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.4rem; font-size: 0.95rem; margin: 1.25rem 0; white-space: pre-wrap; }
+    .prompt-box .ph { color: var(--accent); font-weight: 600; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; color: var(--primary); }
+    .warn-box { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; font-size: 0.95rem; color: #78350f; }
+    .cta-box { background: linear-gradient(120deg,#2563eb,#7c3aed); color: #fff; border-radius: 16px; padding: 1.9rem 1.7rem; margin: 2.25rem 0; text-align: center; }
+    .cta-box h3 { color: #fff; font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing: -0.3px; }
+    .cta-box p { color: #e0e7ff; font-size: 0.97rem; margin-bottom: 1.1rem; }
+    .cta-box a { display: inline-block; background: #fff; color: #1e3a8a; font-weight: 800; padding: 0.8rem 1.7rem; border-radius: 10px; text-decoration: none; font-size: 0.98rem; }
+    .author { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+    .related-wrap { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.75rem; }
+    .related-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 1rem; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .related-card { display: block; border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; text-decoration: none; transition: all 0.2s; }
+    .related-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,23,42,0.08); border-color: #c7d2fe; }
+    .related-card b { display: block; color: var(--dark); font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.35rem; }
+    .related-card span { font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+    footer { background: var(--dark); color: #94a3b8; padding: 2.5rem 2rem; text-align: center; font-size: 0.85rem; }
+    footer img { height: 30px; margin-bottom: 1rem; }
+    footer a { color: #93c5fd; text-decoration: none; }
+    @media (max-width: 640px) { h1 { font-size: 1.7rem; } article { padding-top: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo"><img src="/logo.png" alt="Învață AI"></a>
+      <ul class="nav-links">
+        <li><a href="/">Acasă</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/activare.html">Intră gratuit</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">Blog · 6 decembrie 2026 · 10 min de citit · de Daniel Lupu</div>
+    <h1>Ce este inteligența artificială? Explicat simplu, pe înțelesul tuturor</h1>
+
+    <p>„Inteligență artificială" e peste tot — în știri, la muncă, în reclame, în telefonul tău. Dar dacă ai întreba 10 oameni ce e, de fapt, ai primi 10 răspunsuri vagi. Vestea bună: nu e nevoie să fii tehnic ca s-o înțelegi.</p>
+
+    <p>În următoarele 10 minute îți explic simplu, fără jargon: ce este AI-ul cu adevărat, cum funcționează, ce poate și ce nu poate face — și unde îl folosești deja, probabil fără să-ți dai seama.</p>
+
+    <h2>Ce este, de fapt, inteligența artificială?</h2>
+    <p>Pe scurt: inteligența artificială (AI, de la „artificial intelligence") este un <strong>software antrenat pe cantități uriașe de date</strong>, care a învățat să recunoască tipare și să genereze răspunsuri utile.</p>
+    <p>Analogia care ajută cel mai mult: imaginează-ți un coleg nou care a citit aproape tot ce există pe internet — cărți, articole, contracte, emailuri, cod. Are o memorie fenomenală și răspunde instant la aproape orice. Dar n-a trăit experiențe reale, nu știe nimic despre tine sau despre situația ta concretă, și uneori spune lucruri greșite cu toată convingerea. <strong>Ăsta e, în esență, AI-ul de azi.</strong></p>
+    <p>Cuvântul-cheie e „tipare". AI-ul nu „înțelege" lumea ca un om. A văzut atât de multe exemple, încât a învățat tiparele din spatele lor — cum se leagă cuvintele, cum arată o față, cum sună o propoziție corectă.</p>
+
+    <h2>Cum a ajuns așa de bun (pe scurt)</h2>
+    <p>AI-ul nu e nou — ideea există de peste 70 de ani. Ce s-a schimbat în ultimii ani sunt trei lucruri: avem mult <strong>mai multe date</strong> (practic tot internetul), mult <strong>mai multă putere de calcul</strong>, și <strong>modele mult mai bune</strong>.</p>
+    <p>Momentul în care AI-ul a „ieșit în stradă" a fost sfârșitul lui 2022, când OpenAI a lansat ChatGPT. Pentru prima dată, oricine putea să „vorbească" cu un AI în limbaj natural, fără să știe programare. De acolo, totul s-a accelerat.</p>
+
+    <h2>Tipurile de AI pe care le întâlnești</h2>
+    <p>Nu există „un singur AI". În practică, dai peste trei feluri:</p>
+    <ul>
+      <li><strong>AI generativ</strong> — cel despre care se vorbește acum. Scrie text, face imagini, compune. Aici intră ChatGPT, Claude și Gemini.</li>
+      <li><strong>AI care recomandă</strong> — ce vezi pe Netflix, YouTube, TikTok sau în feedul de Instagram. Învață ce-ți place și îți servește mai mult din aceea.</li>
+      <li><strong>AI care recunoaște</strong> — deblocarea telefonului cu fața, transcrierea unui mesaj vocal, traducerile, filtrul de spam din email.</li>
+    </ul>
+    <p>Primul tip e cel care îți schimbă munca de zi cu zi — și despre el e vorba când cineva zice „hai să folosim AI-ul".</p>
+
+    <h2>Cum „gândește", de fapt (fără matematică)</h2>
+    <p>Modelele din spatele ChatGPT se numesc <strong>LLM-uri</strong> (modele lingvistice mari). Fac un singur lucru, dar foarte bine: <strong>prezic ce cuvânt urmează</strong>.</p>
+    <p>Pare banal, dar e surprinzător de puternic. Dacă prezici corect cuvânt după cuvânt, de milioane de ori, ajungi să scrii un email coerent, să rezumi un raport sau să explici un concept.</p>
+    <p>De aici și cea mai importantă idee de reținut: AI-ul nu „caută adevărul" și nu „știe" nimic cu certitudine. Alege <strong>cel mai probabil răspuns util</strong>, pe baza tiparelor învățate. De asta poate fi strălucit și, uneori, complet greșit — cu aceeași convingere.</p>
+
+    <h2>Ce poate și ce NU poate face</h2>
+    <p><strong>Poate (și o face bine):</strong></p>
+    <ul>
+      <li>Să scrie și să rescrie texte: emailuri, rapoarte, postări</li>
+      <li>Să rezume documente lungi în câteva puncte</li>
+      <li>Să explice concepte complicate pe înțelesul tău</li>
+      <li>Să traducă și să corecteze</li>
+      <li>Să genereze idei și să fie partener de gândire</li>
+    </ul>
+    <p><strong>Nu poate (sau nu te baza pe el):</strong></p>
+    <ul>
+      <li>Nu știe adevărul — poate „inventa" fapte, cifre sau citate (fenomen numit <em>halucinație</em>). Verifică mereu ce e important.</li>
+      <li>Nu te cunoaște — dacă nu-i dai context, răspunde generic.</li>
+      <li>Nu are conștiință, emoții sau opinii reale — e un instrument, nu o persoană.</li>
+      <li>Nu înlocuiește judecata ta — mai ales în decizii cu miză (legale, medicale, financiare).</li>
+    </ul>
+
+    <h2>Unde folosești deja AI (fără să-ți dai seama)</h2>
+    <p>Dacă ai impresia că AI-ul e ceva nou și îndepărtat, uite câteva locuri unde îl folosești deja:</p>
+    <ul>
+      <li>Google îți completează căutarea și îți dă răspunsuri directe</li>
+      <li>Telefonul recunoaște fețe în poze și îți corectează textul</li>
+      <li>Netflix, YouTube și Spotify îți recomandă ce să vezi sau să asculți</li>
+      <li>Gmail îți sugerează răspunsuri rapide și filtrează spamul</li>
+      <li>Banca detectează automat tranzacțiile suspecte</li>
+    </ul>
+    <p>AI-ul nu e viitorul — e deja infrastructura din spatele lucrurilor pe care le folosești zilnic.</p>
+
+    <h2>Trei mituri, demontate</h2>
+    <p><strong>„AI-ul e conștient / gândește ca omul."</strong> Nu. Nu simte, nu înțelege, nu are intenții. Recunoaște tipare și prezice. Atât — deocamdată.</p>
+    <p><strong>„AI-ul îți ia jobul."</strong> Mai degrabă mută sarcini decât oameni. Dispar porțiunile repetitive, apar roluri noi — iar avantajul îl au cei care știu să-l folosească, nu cei care îl ignoră.</p>
+    <p><strong>„E prea tehnic pentru mine."</strong> Dacă știi să scrii un email, poți folosi AI-ul. Nu trebuie să înțelegi cum funcționează un motor ca să conduci o mașină.</p>
+
+    <div class="warn-box">⚠️ <strong>Un singur lucru de ținut minte când începi:</strong> AI-ul poate greși cu convingere. Folosește-l pentru viteză, dar verifică faptele importante din sursă și nu-i lipi date confidențiale (nume de clienți, sume din contracte, informații interne). Responsabilitatea rămâne la tine.</div>
+
+    <h2>De unde începi</h2>
+    <p>Cel mai bun mod de a înțelege AI-ul nu e să citești despre el — e să-l folosești. Deschide ChatGPT (gratuit), scrie-i o întrebare reală din munca ta și vezi ce primești. Dacă vrei pas cu pas, am scris un ghid dedicat: <a href="/blog/cum-sa-folosesti-chatgpt.html">cum să folosești ChatGPT pentru începători</a>.</p>
+    <p>De acolo, diferența o face nu instrumentul, ci <em>cum</em> îl folosești: context clar, <a href="/blog/cum-scrii-prompturi-mai-bune.html">prompturi bune</a> și un mod de lucru repetabil.</p>
+
+    <div class="cta-box">
+      <h3>Învață să folosești AI-ul, gratuit</h3>
+      <p>40 de lecții practice, în română, de la „ce e AI-ul" la un mod personal de lucru cu el. Fără plată, fără card — intri cu un email.</p>
+      <a href="/activare.html">Intră gratuit în curs →</a>
+    </div>
+
+    <div class="author">
+      <span>Scris de <strong>Daniel Lupu</strong> — creatorul cursului <a href="/">Învață AI</a>: 40 de lecții practice de AI, în limba română.</span>
+    </div>
+    <div class="related-wrap">
+      <div class="related-title">Citește și</div>
+      <div class="related-grid">
+        <a class="related-card" href="/blog/cum-sa-folosesti-chatgpt.html">
+          <b>Cum să folosești ChatGPT</b>
+          <span>Ghid pas cu pas pentru începători — de la cont la primul rezultat util.</span>
+        </a>
+        <a class="related-card" href="/blog/chatgpt-vs-claude-vs-gemini.html">
+          <b>ChatGPT vs. Claude vs. Gemini</b>
+          <span>Care instrument AI e mai bun pentru munca ta.</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <img src="/logo-white.png" alt="Învață AI">
+    <p><a href="/">Acasă</a> · <a href="/blog/">Blog</a> · <a href="/termeni.html">Termeni</a> · <a href="/confidentialitate.html">Confidențialitate</a></p>
+    <p style="margin-top:0.75rem;">© 2026 Învață AI</p>
+  </footer>
+</body>
+</html>
