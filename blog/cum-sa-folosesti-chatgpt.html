@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cum să folosești ChatGPT: ghid pas cu pas pentru începători | Învață AI</title>
+  <meta name="description" content="Ghid pentru începători: cum să folosești ChatGPT de la zero, în română. Cont, prima conversație, formula pentru răspunsuri bune și 5 lucruri utile pe care le poți face azi.">
+  <link rel="canonical" href="https://invata-ai.com/blog/cum-sa-folosesti-chatgpt.html">
+  <meta property="og:title" content="Cum să folosești ChatGPT: ghid pas cu pas pentru începători">
+  <meta property="og:description" content="De la zero la „știu să-l folosesc util" în 15 minute — cont, prima conversație, formula pentru răspunsuri bune și 5 utilizări practice.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://invata-ai.com/blog/cum-sa-folosesti-chatgpt.html">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:image" content="https://invata-ai.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://invata-ai.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cum să folosești ChatGPT: ghid pas cu pas pentru începători",
+    "description": "De la zero la „știu să-l folosesc util" în 15 minute — cont, prima conversație, formula pentru răspunsuri bune și 5 utilizări practice.",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "ro",
+    "author": { "@type": "Person", "name": "Daniel Lupu" },
+    "publisher": { "@type": "Organization", "name": "Învață AI", "url": "https://invata-ai.com" },
+    "image": "https://invata-ai.com/og-image.png",
+    "mainEntityOfPage": "https://invata-ai.com/blog/cum-sa-folosesti-chatgpt.html"
+  }
+  </script>
+  <!-- Consent Mode v2 — implicit refuzat până la alegerea utilizatorului -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (localStorage.getItem('ia_consent') === 'granted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted', ad_user_data: 'granted',
+          ad_personalization: 'granted', analytics_storage: 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script src="/consent.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --primary: #1e40af; --dark: #0f172a; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --light: #f8fafc; --accent: #7c3aed; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.75; background: #fff; }
+    nav { border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 10; }
+    .nav-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo img { height: 30px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+    article { max-width: 760px; margin: 0 auto; padding: 3.5rem 2rem 4rem; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    h1 { font-size: 2.2rem; font-weight: 900; color: var(--dark); letter-spacing: -1px; line-height: 1.2; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.45rem; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; margin: 2.5rem 0 1rem; }
+    p, li { font-size: 1.02rem; margin-bottom: 1.1rem; }
+    ul, ol { padding-left: 1.4rem; margin-bottom: 1.1rem; }
+    li { margin-bottom: 0.4rem; }
+    a { color: var(--primary); }
+    strong { color: var(--dark); }
+    .prompt-box { background: var(--light); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.4rem; font-size: 0.95rem; margin: 1.25rem 0; white-space: pre-wrap; }
+    .prompt-box .ph { color: var(--accent); font-weight: 600; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; color: var(--primary); }
+    .warn-box { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; font-size: 0.95rem; color: #78350f; }
+    .cta-box { background: linear-gradient(120deg,#2563eb,#7c3aed); color: #fff; border-radius: 16px; padding: 1.9rem 1.7rem; margin: 2.25rem 0; text-align: center; }
+    .cta-box h3 { color: #fff; font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing: -0.3px; }
+    .cta-box p { color: #e0e7ff; font-size: 0.97rem; margin-bottom: 1.1rem; }
+    .cta-box a { display: inline-block; background: #fff; color: #1e3a8a; font-weight: 800; padding: 0.8rem 1.7rem; border-radius: 10px; text-decoration: none; font-size: 0.98rem; }
+    .author { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+    .related-wrap { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.75rem; }
+    .related-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 1rem; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .related-card { display: block; border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; text-decoration: none; transition: all 0.2s; }
+    .related-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,23,42,0.08); border-color: #c7d2fe; }
+    .related-card b { display: block; color: var(--dark); font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.35rem; }
+    .related-card span { font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+    footer { background: var(--dark); color: #94a3b8; padding: 2.5rem 2rem; text-align: center; font-size: 0.85rem; }
+    footer img { height: 30px; margin-bottom: 1rem; }
+    footer a { color: #93c5fd; text-decoration: none; }
+    @media (max-width: 640px) { h1 { font-size: 1.7rem; } article { padding-top: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo"><img src="/logo.png" alt="Învață AI"></a>
+      <ul class="nav-links">
+        <li><a href="/">Acasă</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/activare.html">Intră gratuit</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">Blog · 6 decembrie 2026 · 9 min de citit · de Daniel Lupu</div>
+    <h1>Cum să folosești ChatGPT: ghid pas cu pas pentru începători</h1>
+
+    <p>ChatGPT e cel mai simplu mod de a intra în lumea AI — deschizi o pagină, scrii o întrebare, primești un răspuns. Și totuși, majoritatea oamenilor se opresc după câteva încercări, cu impresia că „nu e mare lucru". De obicei nu e vina lor și nici a instrumentului: nimeni nu le-a arătat cum se folosește cu adevărat.</p>
+
+    <p>Ghidul ăsta te duce de la zero la „știu să-l folosesc util" în aproximativ 15 minute. Fără jargon, pas cu pas, cu exemple pe care le poți copia azi.</p>
+
+    <h2>Ce este ChatGPT, pe scurt</h2>
+    <p>ChatGPT este un asistent care scrie, creat de OpenAI. Funcționează ca o conversație: tu scrii, el răspunde. În spate e un model antrenat pe cantități uriașe de text, care a învățat un singur lucru foarte bine — <strong>să prezică ce cuvânt urmează</strong>. Făcând asta din nou și din nou, ajunge să scrie, să rezume, să traducă și să explice coerent.</p>
+    <p>Important de la început: ChatGPT nu „caută pe Google" și nu „știe adevărul". Generează răspunsuri care sună plauzibil, pe baza tiparelor învățate. De aici vin și superputerile lui, și limitele — revenim la ele mai jos.</p>
+
+    <h2>Pasul 1 — Fă-ți un cont (gratuit e suficient)</h2>
+    <p>Intră pe <strong>chatgpt.com</strong> și creează un cont (poți folosi direct contul tău de Google). Contul gratuit e mai mult decât suficient ca să înveți și să-l folosești zilnic.</p>
+    <p>Există și o versiune plătită, <strong>ChatGPT Plus</strong> (~20 $/lună), care îți dă modele mai capabile, limite mai mari și funcții în plus. Dar nu-ți trebuie ca să începi. Recomandarea mea: învață pe gratuit și plătește doar dacă simți că te lovești de limite. (Dacă vrei comparația cu alternativele, am scris despre <a href="/blog/chatgpt-vs-claude-vs-gemini.html">ChatGPT vs. Claude vs. Gemini</a>.)</p>
+
+    <h2>Pasul 2 — Prima ta conversație</h2>
+    <p>Deschide un chat nou și scrie o întrebare, exact cum i-ai scrie unui coleg. Încearcă acum:</p>
+    <div class="prompt-box"><span class="tag">Prompt de copiat</span>
+Explică-mi ce poți face pentru cineva care lucrează în <span class="ph">[domeniul tău]</span> și n-a mai folosit AI până acum. Dă-mi 5 exemple concrete, pe scurt.</div>
+    <p>Înlocuiești <span class="ph" style="color:var(--accent);font-weight:600;">[domeniul tău]</span> cu ce faci (vânzări, HR, contabilitate, marketing…) și apeși Enter. În câteva secunde ai o listă de lucruri utile, personalizate pe munca ta.</p>
+    <p>Trucul de început: <strong>tratează ChatGPT ca pe un coleg nou, foarte capabil, care face exact ce îi spui</strong> — nici mai mult, nici mai puțin. Cu cât îi explici mai clar, cu atât răspunde mai bine.</p>
+
+    <h2>Pasul 3 — Secretul unui răspuns bun: dă context, nu comenzi</h2>
+    <p>Aici se despart apele. „Scrie-mi un email" îți dă un text robotic. Un răspuns bun are nevoie de context: cine ești, care e situația, ce vrei, pe ce ton, cât de lung.</p>
+    <p>Formula simplă pe care o aplici la orice:</p>
+    <ul>
+      <li><strong>Obiectiv</strong> — ce vrei, concret</li>
+      <li><strong>Context</strong> — cine ești și care e situația</li>
+      <li><strong>Limite</strong> — lungime, ton, ce să evite</li>
+      <li><strong>Format</strong> — listă, tabel, email</li>
+    </ul>
+    <p>Am dedicat un ghid întreg acestei formule: <a href="/blog/cum-scrii-prompturi-mai-bune.html">cum scrii prompturi mai bune</a>. Pe scurt, compară:</p>
+    <p>❌ „Dă-mi idei de postări." → 5 idei generice, pe care le-ai mai văzut de 100 de ori.<br>
+    ✅ „Sunt proprietarul unei cafenele mici din Cluj. Dă-mi 5 idei de postări pe Instagram pentru săptămâna asta, cu buget zero, pe un ton cald și local." → idei pe care chiar le poți folosi.</p>
+
+    <h2>5 lucruri utile pe care le poți face chiar azi</h2>
+    <ol>
+      <li><strong>Scrie și răspunde la emailuri</strong> — refuzuri elegante, follow-up-uri, cereri către șef. (Ghid complet: <a href="/blog/email-profesional-cu-ai.html">email profesional cu AI</a>.)</li>
+      <li><strong>Rezumă un text lung</strong> — lipești un articol, un raport sau un contract și ceri: „Rezumă în 5 puncte, doar deciziile și acțiunile concrete."</li>
+      <li><strong>Explică-mi simplu</strong> — „Explică-mi <span class="ph" style="color:var(--accent);font-weight:600;">[un concept]</span> ca și cum aș fi un profesionist inteligent care nu cunoaște zona." Perfect pentru subiecte noi.</li>
+      <li><strong>Transformă notițe în ceva coerent</strong> — notițe brute de ședință → listă de acțiuni cu responsabili și termene.</li>
+      <li><strong>Fă research rapid</strong> — idei, structuri, argumente pro și contra pentru o decizie. (Atenție la verificare — vezi mai jos.)</li>
+    </ol>
+
+    <h2>Greșelile pe care le fac toți începătorii</h2>
+    <ul>
+      <li><strong>Îi cer prea puțin.</strong> Cerere vagă = răspuns vag. Dă context (vezi Pasul 3).</li>
+      <li><strong>Cred tot ce spune.</strong> ChatGPT poate „inventa" cu încredere fapte, cifre sau citate — fenomenul se numește <em>halucinație</em>. Verifică întotdeauna informațiile importante.</li>
+      <li><strong>Se opresc la primul răspuns.</strong> Primul draft e un punct de plecare. Corectează din câteva cuvinte: „mai scurt", „alt ton", „mai concret", „fă-l mai cald". Două-trei iterații și sună a tine.</li>
+    </ul>
+
+    <div class="warn-box">⚠️ <strong>Două reguli de aur, înainte de orice:</strong> (1) Nu lipi date confidențiale — nume complete de clienți, sume din contracte, informații interne. Descrie situația generic („un client important", „o sumă semnificativă"), rezultatul e la fel de bun. (2) Verifică faptele importante (cifre, citate, legi) din sursă primară — numele tău e pe rezultat, nu al AI-ului.</div>
+
+    <h2>Ce urmează</h2>
+    <p>Dacă ai ajuns până aici, știi deja mai mult decât majoritatea oamenilor care au deschis ChatGPT o dată și l-au închis. Pasul următor e să treci de la „întrebări la întâmplare" la un <strong>mod de lucru</strong>: context pregătit o singură dată, prompturi salvate, fluxuri pe care le repeți.</p>
+
+    <div class="cta-box">
+      <h3>Învață tot sistemul, gratuit</h3>
+      <p>40 de lecții practice, în română, de la zero la un mod personal de lucru cu AI. Fără plată, fără card — intri cu un email.</p>
+      <a href="/activare.html">Intră gratuit în curs →</a>
+    </div>
+
+    <div class="author">
+      <span>Scris de <strong>Daniel Lupu</strong> — creatorul cursului <a href="/">Învață AI</a>: 40 de lecții practice de AI, în limba română.</span>
+    </div>
+    <div class="related-wrap">
+      <div class="related-title">Citește și</div>
+      <div class="related-grid">
+        <a class="related-card" href="/blog/cum-scrii-prompturi-mai-bune.html">
+          <b>Cum scrii prompturi mai bune</b>
+          <span>Formula Obiectiv + Context + Limite + Format, pas cu pas.</span>
+        </a>
+        <a class="related-card" href="/blog/chatgpt-vs-claude-vs-gemini.html">
+          <b>ChatGPT vs. Claude vs. Gemini</b>
+          <span>Care instrument AI e mai bun pentru munca ta.</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <img src="/logo-white.png" alt="Învață AI">
+    <p><a href="/">Acasă</a> · <a href="/blog/">Blog</a> · <a href="/termeni.html">Termeni</a> · <a href="/confidentialitate.html">Confidențialitate</a></p>
+    <p style="margin-top:0.75rem;">© 2026 Învață AI</p>
+  </footer>
+</body>
+</html>
