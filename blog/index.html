@@ -51,8 +51,9 @@
     h1 { font-size: 2.4rem; font-weight: 900; color: var(--dark); letter-spacing: -1px; margin-bottom: 0.75rem; }
     .hero p { color: var(--muted); max-width: 560px; }
     main { max-width: 860px; margin: 0 auto; padding: 2rem 2rem 4rem; }
-    .post { display: block; border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 2rem; text-decoration: none; color: inherit; transition: all 0.2s; }
+    .post { display: block; border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 2rem; text-decoration: none; color: inherit; transition: all 0.2s; overflow: hidden; }
     .post:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(15,23,42,0.08); border-color: #c7d2fe; }
+    .post-thumb { display: block; width: calc(100% + 4rem); height: auto; margin: -1.75rem -2rem 1.25rem; aspect-ratio: 1200 / 626; object-fit: cover; background: #f1f5f9; }
     .post-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.5rem; }
     .post h2 { font-size: 1.35rem; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; margin-bottom: 0.5rem; }
     .post p { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.75rem; }
@@ -89,6 +90,7 @@
 
   <main>
     <a class="post featured" href="/blog/imagini-cu-ai-gratuit.html">
+      <img class="post-thumb" src="/blog/img/cover-imagini.jpg" alt="Ilustrație: ramă de imagine cu un peisaj" loading="lazy" width="1200" height="626">
       <div class="post-meta"><span class="post-badge">Cel mai nou</span>11 decembrie 2026 · 7 min de citit</div>
       <h2>Cum generezi imagini cu AI gratuit (Gemini și ChatGPT)</h2>
       <p>Scrii o propoziție, primești imaginea în câteva secunde — gratuit. Ce instrumente merită, cum scrii promptul și ce limite să știi, cu o demonstrație reală pas cu pas.</p>
@@ -97,12 +99,14 @@
 
     <div class="post-grid">
     <a class="post" href="/blog/cv-cu-chatgpt.html">
+      <img class="post-thumb" src="/blog/img/cover-cv.jpg" alt="Ilustrație: document de CV" loading="lazy" width="1200" height="626">
       <div class="post-meta">11 decembrie 2026 · 8 min de citit</div>
       <h2>Cum să-ți faci un CV cu ChatGPT (plus prompturi gata de copiat)</h2>
       <p>Nu-l pui să-ți inventeze experiența — îl pui să scoată în evidență ce ai făcut deja, mai clar și adaptat jobului la care aplici.</p>
       <span class="more">Citește articolul →</span>
     </a>
     <a class="post" href="/blog/ce-este-inteligenta-artificiala.html">
+      <img class="post-thumb" src="/blog/img/cover-ce-este.jpg" alt="Ilustrație: robot prietenos" loading="lazy" width="1200" height="626">
       <div class="post-meta">6 decembrie 2026 · 10 min de citit</div>
       <h2>Ce este inteligența artificială? Explicat simplu, pe înțelesul tuturor</h2>
       <p>Fără jargon, în 10 minute: ce e AI-ul cu adevărat, cum funcționează, ce poate și ce nu poate face — și unde îl folosești deja fără să-ți dai seama.</p>
@@ -110,6 +114,7 @@
     </a>
 
     <a class="post" href="/blog/cum-sa-folosesti-chatgpt.html">
+      <img class="post-thumb" src="/blog/img/cover-chatgpt.jpg" alt="Ilustrație: bule de conversație" loading="lazy" width="1200" height="626">
       <div class="post-meta">6 decembrie 2026 · 9 min de citit</div>
       <h2>Cum să folosești ChatGPT: ghid pas cu pas pentru începători</h2>
       <p>De la zero la „știu să-l folosesc util" în 15 minute — cont, prima conversație, formula pentru răspunsuri bune și 5 lucruri utile pe care le poți face azi.</p>
@@ -117,6 +122,7 @@
     </a>
 
     <a class="post" href="/blog/chatgpt-vs-claude-vs-gemini.html">
+      <img class="post-thumb" src="/blog/img/cover-comparatie.jpg" alt="Ilustrație: trei jetoane colorate suprapuse" loading="lazy" width="1200" height="626">
       <div class="post-meta">3 iulie 2026 · 8 min de citit</div>
       <h2>ChatGPT vs. Claude vs. Gemini: care e mai bun pentru munca ta (2026)</h2>
       <p>Comparație practică, la zi: prețuri, puncte forte și recomandări pe situații concrete — fără benchmark-uri tehnice pe care nu le simte nimeni la un email.</p>
@@ -124,6 +130,7 @@
     </a>
 
     <a class="post" href="/blog/ai-pentru-manageri.html">
+      <img class="post-thumb" src="/blog/img/cover-manageri.jpg" alt="Ilustrație: servietă" loading="lazy" width="1200" height="626">
       <div class="post-meta">3 iulie 2026 · 8 min de citit</div>
       <h2>AI pentru manageri: ședințe, rapoarte, decizii</h2>
       <p>Trei zone din munca de manager în care AI-ul taie cel mai mult timp mort — cu prompturi gata de copiat pentru pregătirea ședințelor, rapoarte de status și testarea deciziilor.</p>
@@ -131,6 +138,7 @@
     </a>
 
     <a class="post" href="/blog/email-profesional-cu-ai.html">
+      <img class="post-thumb" src="/blog/img/cover-email.jpg" alt="Ilustrație: plic de email" loading="lazy" width="1200" height="626">
       <div class="post-meta">3 iulie 2026 · 7 min de citit</div>
       <h2>Cum scrii un email profesional cu AI (cu exemple în română)</h2>
       <p>Refuzul elegant, follow-up-ul care nu sună insistent și cererea către șef — trei situații reale, cu prompturi gata de copiat.</p>
@@ -138,6 +146,7 @@
     </a>
 
     <a class="post" href="/blog/cum-scrii-prompturi-mai-bune.html">
+      <img class="post-thumb" src="/blog/img/cover-prompturi.jpg" alt="Ilustrație: casetă de text cu cursor" loading="lazy" width="1200" height="626">
       <div class="post-meta">3 iulie 2026 · 6 min de citit</div>
       <h2>Cum scrii prompturi mai bune: formula Obiectiv + Context + Limite + Format</h2>
       <p>De ce „Scrie-mi un email" dă rezultate slabe — și formula simplă, în 4 pași, care transformă răspunsurile AI din generice în gata de folosit.</p>

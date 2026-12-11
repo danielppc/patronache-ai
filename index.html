@@ -248,8 +248,9 @@
     /* BLOG PREVIEW */
     .blogprev { padding: 6rem 0; background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .blogprev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .blogprev-card { display: block; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; text-decoration: none; color: inherit; transition: all 0.25s; }
+    .blogprev-card { display: block; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; text-decoration: none; color: inherit; transition: all 0.25s; overflow: hidden; }
     .blogprev-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #c7d2fe; }
+    .blogprev-thumb { display: block; width: calc(100% + 3.5rem); height: auto; margin: -1.75rem -1.75rem 1.25rem; aspect-ratio: 1200 / 626; object-fit: cover; background: #f1f5f9; }
     .blogprev-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.75rem; }
     .blogprev-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; line-height: 1.35; margin-bottom: 0.6rem; }
     .blogprev-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
@@ -945,18 +946,21 @@
     </div>
     <div class="blogprev-grid">
       <a class="blogprev-card" href="/blog/imagini-cu-ai-gratuit.html">
+        <img class="blogprev-thumb" src="/blog/img/cover-imagini.jpg" alt="Ilustrație: ramă de imagine cu un peisaj" loading="lazy" width="1200" height="626">
         <div class="blogprev-meta">7 min de citit</div>
         <h3>Cum generezi imagini cu AI gratuit (Gemini și ChatGPT)</h3>
         <p>Scrii o propoziție, primești imaginea în câteva secunde. Ce instrumente merită, cum scrii promptul și o ajustare live.</p>
         <span class="blogprev-more">Citește articolul →</span>
       </a>
       <a class="blogprev-card" href="/blog/cv-cu-chatgpt.html">
+        <img class="blogprev-thumb" src="/blog/img/cover-cv.jpg" alt="Ilustrație: document de CV" loading="lazy" width="1200" height="626">
         <div class="blogprev-meta">8 min de citit</div>
         <h3>Cum să-ți faci un CV cu ChatGPT (plus prompturi gata de copiat)</h3>
         <p>Nu-l pui să-ți inventeze experiența — îl pui să scoată în evidență ce ai făcut deja, adaptat jobului la care aplici.</p>
         <span class="blogprev-more">Citește articolul →</span>
       </a>
       <a class="blogprev-card" href="/blog/ce-este-inteligenta-artificiala.html">
+        <img class="blogprev-thumb" src="/blog/img/cover-ce-este.jpg" alt="Ilustrație: robot prietenos" loading="lazy" width="1200" height="626">
         <div class="blogprev-meta">10 min de citit</div>
         <h3>Ce este inteligența artificială? Explicat simplu</h3>
         <p>Fără jargon, în 10 minute: ce e AI-ul cu adevărat, ce poate și ce nu poate face — și unde îl folosești deja.</p>
