@@ -944,22 +944,22 @@
       <p class="section-sub" style="margin:0 auto;">O parte din ce înveți în curs, pe scurt și gratuit — ca să vezi cum lucrăm înainte să intri în curs.</p>
     </div>
     <div class="blogprev-grid">
+      <a class="blogprev-card" href="/blog/ce-este-inteligenta-artificiala.html">
+        <div class="blogprev-meta">10 min de citit</div>
+        <h3>Ce este inteligența artificială? Explicat simplu</h3>
+        <p>Fără jargon, în 10 minute: ce e AI-ul cu adevărat, ce poate și ce nu poate face — și unde îl folosești deja.</p>
+        <span class="blogprev-more">Citește articolul →</span>
+      </a>
+      <a class="blogprev-card" href="/blog/cum-sa-folosesti-chatgpt.html">
+        <div class="blogprev-meta">8 min de citit</div>
+        <h3>Cum să folosești ChatGPT: ghid pas cu pas pentru începători</h3>
+        <p>De la zero la „știu să-l folosesc util": cont, prima conversație și formula pentru răspunsuri bune.</p>
+        <span class="blogprev-more">Citește articolul →</span>
+      </a>
       <a class="blogprev-card" href="/blog/cum-scrii-prompturi-mai-bune.html">
         <div class="blogprev-meta">6 min de citit</div>
         <h3>Cum scrii prompturi mai bune: formula Obiectiv + Context + Limite + Format</h3>
         <p>De ce „Scrie-mi un email" dă rezultate slabe — și formula simplă care rezolvă asta.</p>
-        <span class="blogprev-more">Citește articolul →</span>
-      </a>
-      <a class="blogprev-card" href="/blog/email-profesional-cu-ai.html">
-        <div class="blogprev-meta">7 min de citit</div>
-        <h3>Cum scrii un email profesional cu AI</h3>
-        <p>Refuzul elegant, follow-up-ul și cererea către șef — trei situații reale, cu prompturi gata de copiat.</p>
-        <span class="blogprev-more">Citește articolul →</span>
-      </a>
-      <a class="blogprev-card" href="/blog/ai-pentru-manageri.html">
-        <div class="blogprev-meta">8 min de citit</div>
-        <h3>AI pentru manageri: ședințe, rapoarte, decizii</h3>
-        <p>Trei zone din munca de manager în care AI-ul taie cel mai mult timp mort.</p>
         <span class="blogprev-more">Citește articolul →</span>
       </a>
     </div>
@@ -1379,29 +1379,37 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
   .iep-check svg{width:30px;height:30px;stroke:#16a34a;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   #iep-overlay.done .iep-form{display:none}
   #iep-overlay.done .iep-success{display:block}
+  .iep-success-btns{display:flex;flex-direction:column;gap:10px;margin-top:4px;margin-bottom:14px}
+  a.iep-cta{display:block;text-decoration:none;text-align:center;box-sizing:border-box}
+  .iep-cta-secondary{display:block;width:100%;padding:13px;border:1.5px solid #e2e8f0;border-radius:11px;background:#fff;color:#1e40af;font-size:15px;font-weight:700;font-family:inherit;text-decoration:none;text-align:center;box-sizing:border-box;cursor:pointer}
+  .iep-cta-secondary:hover{background:#f8fafc;border-color:#cbd5e1}
   @media (max-width:600px){#iep-overlay{align-items:flex-end;padding:0}.iep-modal{max-width:none;border-radius:22px 22px 0 0;padding:30px 22px 24px}}
 </style>
-<div id="iep-overlay" role="dialog" aria-modal="true" aria-label="50 de prompturi gratuite">
+<div id="iep-overlay" role="dialog" aria-modal="true" aria-label="Acces gratuit la curs">
   <div class="iep-modal">
     <button class="iep-close" type="button" aria-label="Închide">&times;</button>
     <div class="iep-form">
       <div class="iep-head">
         <span class="iep-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
-        <span class="iep-eyebrow">Gratuit</span>
+        <span class="iep-eyebrow">100% gratuit</span>
       </div>
-      <h2>Stai puțin — ia pachetul de 50 de prompturi</h2>
-      <p class="iep-sub">Prompturi gata de folosit pentru email, ședințe, rapoarte și research — în română. Ți le trimit pe email, gratuit.</p>
+      <h2>Nu pleca încă — cursul e gratuit</h2>
+      <p class="iep-sub">Accesează acum toate cele 40 de lecții, gratuit. Primești și pachetul de 50 de prompturi — cadou.</p>
       <form id="iep-formEl" novalidate>
         <input id="iep-email" class="iep-field" type="email" placeholder="Adresa ta de email" autocomplete="email" required>
-        <button id="iep-cta" class="iep-cta" type="submit">Trimite-mi pachetul</button>
+        <button id="iep-cta" class="iep-cta" type="submit">Intră în curs →</button>
       </form>
       <div class="iep-err" id="iep-err"></div>
-      <button class="iep-decline" type="button">Nu, mulțumesc</button>
+      <button class="iep-decline" type="button">Nu acum, mulțumesc</button>
     </div>
     <div class="iep-success">
       <span class="iep-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <h2>Gata! Verifică-ți emailul</h2>
-      <p class="iep-sub">Ți-am trimis pachetul de 50 de prompturi. Dacă nu-l vezi în câteva minute, caută și în <strong>Spam</strong>.</p>
+      <h2>Gata! Ai acces la curs</h2>
+      <p class="iep-sub">Poți începe chiar acum. Pachetul de 50 de prompturi te așteaptă mai jos.</p>
+      <div class="iep-success-btns">
+        <a href="/curs.html" class="iep-cta">Deschide cursul →</a>
+        <a href="/prompturi-invata-ai.pdf" class="iep-cta-secondary" download>Descarcă cele 50 de prompturi</a>
+      </div>
       <button class="iep-decline" type="button">Închide</button>
     </div>
   </div>
@@ -1450,21 +1458,22 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
     errEl.style.display='none'; emailEl.classList.remove('err');
     var email=(emailEl.value||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){emailEl.classList.add('err');emailEl.focus();return;}
-    ctaEl.disabled=true; ctaEl.textContent='Se trimite…';
-    fetch('/.netlify/functions/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:'exit_popup'})})
+    ctaEl.disabled=true; ctaEl.textContent='Se procesează…';
+    fetch('/.netlify/functions/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
       .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};},function(){return{ok:false,d:{}};});})
       .then(function(res){
         if(res.ok&&res.d&&res.d.ok){
           try{localStorage.setItem(SUB_KEY,'1');}catch(e){}
+          try{gtag('event','start_course',{event_category:'course',method:'exit_popup'});}catch(e){}
           try{gtag('event','generate_lead',{event_category:'lead_magnet',method:'exit_popup'});}catch(e){}
-          try{if(window.iaMetaTrack)window.iaMetaTrack('Lead',{content_name:'50 prompturi'});}catch(e){}
+          try{if(window.iaMetaTrack)window.iaMetaTrack('Lead',{content_name:'Acces curs gratuit'});}catch(e){}
           overlay.classList.add('done');
         }else{
-          ctaEl.disabled=false; ctaEl.textContent='Trimite-mi pachetul';
+          ctaEl.disabled=false; ctaEl.textContent='Intră în curs →';
           showErr((res.d&&res.d.error)||'Ceva n-a mers. Încearcă din nou.');
         }
       })
-      .catch(function(){ctaEl.disabled=false;ctaEl.textContent='Trimite-mi pachetul';showErr('Verifică conexiunea și încearcă din nou.');});
+      .catch(function(){ctaEl.disabled=false;ctaEl.textContent='Intră în curs →';showErr('Verifică conexiunea și încearcă din nou.');});
   });
 
   function armDesktop(){document.addEventListener('mouseout',function(e){if(e.clientY<=0&&!e.relatedTarget)show();});}
