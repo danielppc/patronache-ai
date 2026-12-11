@@ -51,12 +51,18 @@
     h1 { font-size: 2.4rem; font-weight: 900; color: var(--dark); letter-spacing: -1px; margin-bottom: 0.75rem; }
     .hero p { color: var(--muted); max-width: 560px; }
     main { max-width: 860px; margin: 0 auto; padding: 2rem 2rem 4rem; }
-    .post { display: block; border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 2rem; text-decoration: none; color: inherit; transition: all 0.2s; margin-bottom: 1.25rem; }
+    .post { display: block; border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 2rem; text-decoration: none; color: inherit; transition: all 0.2s; }
     .post:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(15,23,42,0.08); border-color: #c7d2fe; }
     .post-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.5rem; }
     .post h2 { font-size: 1.35rem; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; margin-bottom: 0.5rem; }
     .post p { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.75rem; }
     .post .more { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+    .post.featured { margin-bottom: 1.5rem; background: linear-gradient(180deg, #f8fafc, #fff); }
+    .post.featured h2 { font-size: 1.55rem; }
+    .post-badge { display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #7c3aed; margin-right: 0.6rem; }
+    .post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .post-grid .post h2 { font-size: 1.18rem; }
+    @media (max-width: 680px) { .post-grid { grid-template-columns: 1fr; } }
     footer { background: var(--dark); color: #94a3b8; padding: 2.5rem 2rem; text-align: center; font-size: 0.85rem; }
     footer img { height: 30px; margin-bottom: 1rem; }
     footer a { color: #93c5fd; text-decoration: none; }
@@ -82,13 +88,14 @@
   </header>
 
   <main>
-    <a class="post" href="/blog/cv-cu-chatgpt.html">
-      <div class="post-meta">11 decembrie 2026 · 8 min de citit</div>
+    <a class="post featured" href="/blog/cv-cu-chatgpt.html">
+      <div class="post-meta"><span class="post-badge">Cel mai nou</span>11 decembrie 2026 · 8 min de citit</div>
       <h2>Cum să-ți faci un CV cu ChatGPT (plus prompturi gata de copiat)</h2>
       <p>Nu-l pui să-ți inventeze experiența — îl pui să scoată în evidență ce ai făcut deja, mai clar și adaptat jobului la care aplici. Cu prompturi gata de copiat.</p>
       <span class="more">Citește articolul →</span>
     </a>
 
+    <div class="post-grid">
     <a class="post" href="/blog/ce-este-inteligenta-artificiala.html">
       <div class="post-meta">6 decembrie 2026 · 10 min de citit</div>
       <h2>Ce este inteligența artificială? Explicat simplu, pe înțelesul tuturor</h2>
@@ -130,6 +137,7 @@
       <p>De ce „Scrie-mi un email" dă rezultate slabe — și formula simplă, în 4 pași, care transformă răspunsurile AI din generice în gata de folosit.</p>
       <span class="more">Citește articolul →</span>
     </a>
+    </div>
   </main>
 
   <footer>
