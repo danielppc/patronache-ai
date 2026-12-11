@@ -2971,6 +2971,8 @@ function openLesson(lessonId) {
     m.lessons.forEach((l, li) => { if (l.id === lessonId) { modTitle = m.title; modIndex = mi; lessonIndex = li; } });
   });
   const mod = curriculum[modIndex];
+  iaTrackOnce('course_start', 'course_start', { course: 'Învață AI' });
+  iaTrack('lesson_start', { lesson_id: lesson.id, lesson_title: lesson.title, module_id: mod.id, module_title: mod.title });
   const prevLesson = lessonIndex > 0 ? mod.lessons[lessonIndex - 1] : (modIndex > 0 ? curriculum[modIndex-1].lessons.at(-1) : null);
   const nextLesson = lessonIndex < mod.lessons.length - 1 ? mod.lessons[lessonIndex + 1] : (modIndex < curriculum.length - 1 ? curriculum[modIndex+1].lessons[0] : null);
 
@@ -3146,9 +3148,50 @@ function answerQuiz(idx, correct, lessonId) {
   if (fbNo) { fbNo.textContent = `✗ Răspunsul corect era: ${lesson.quiz.fb[lesson.quiz.correct]}`; fbNo.classList.toggle('show', !correct); }
 }
 
+// ─────────────────────────────────────────
+// GA4 — course engagement tracking (consent-gated via gtag)
+// ─────────────────────────────────────────
+function iaTrack(name, params) {
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+function iaTrackOnce(key, name, params) {
+  try {
+    var fired = JSON.parse(localStorage.getItem('ia_ga_fired') || '{}');
+    if (fired[key]) return;
+    fired[key] = 1;
+    localStorage.setItem('ia_ga_fired', JSON.stringify(fired));
+  } catch (e) { /* if storage blocked, fall through and fire anyway */ }
+  iaTrack(name, params);
+}
+function moduleOfLesson(lessonId) {
+  for (var i = 0; i < curriculum.length; i++) {
+    if (curriculum[i].lessons.some(function (l) { return l.id === lessonId; })) return curriculum[i];
+  }
+  return null;
+}
+function iaProgressPct() { return Math.round((countCompleted() / totalLessons()) * 100); }
+
 function completeLesson(lessonId, nextId) {
   markComplete(lessonId);
   quizAnswered = false;
+  // GA4 engagement events
+  var mod = moduleOfLesson(lessonId);
+  var lesson = getAllLessons().find(function (l) { return l.id === lessonId; });
+  iaTrackOnce('lesson_complete_' + lessonId, 'lesson_complete', {
+    lesson_id: lessonId,
+    lesson_title: lesson ? lesson.title : lessonId,
+    module_id: mod ? mod.id : null,
+    module_title: mod ? mod.title : null,
+    progress_pct: iaProgressPct()
+  });
+  if (mod && mod.lessons.every(function (l) { return isCompleted(l.id); })) {
+    iaTrackOnce('module_complete_' + mod.id, 'module_complete', {
+      module_id: mod.id, module_title: mod.title, progress_pct: iaProgressPct()
+    });
+  }
+  if (countCompleted() >= totalLessons()) {
+    iaTrackOnce('course_complete', 'course_complete', { course: 'Învață AI' });
+  }
   if (nextId) openLesson(nextId);
   else showCertificate();
 }
@@ -3232,6 +3275,7 @@ function generateCertificate() {
   var val = (el.value || '').trim();
   if (val.length < 2) { el.focus(); return; }
   storageSet('invata_ai_name', val);
+  iaTrackOnce('certificate_earned', 'certificate_earned', { course: 'Învață AI' });
   renderCertificate(val);
 }
 
