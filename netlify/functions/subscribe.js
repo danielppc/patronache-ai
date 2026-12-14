@@ -1,59 +1,92 @@
-// Adds an email to the MailerLite "Lead magnet — 50 prompturi" group,
-// which triggers the welcome+nurture automation (delivers the PDF).
-// Env: MAILERLITE_API_KEY (required), MAILERLITE_GROUP_ID (optional — skips name lookup).
-const API = 'https://connect.mailerlite.com/api';
-const GROUP_NAME = 'Exit Intent Pop Up';
+// Subscribes an email to the MailerLite "Homepage form" (EYQS9u) from the server.
+//
+// Why this exists: the browser widget submits via MailerLite's script on
+// assets.mailerlite.com, which mobile content blockers strip — so on many phones
+// the signup box silently dies. This function makes the SAME public form request
+// (account + form id + anticsrf flag, no API key) from Netlify's server instead,
+// where no content blocker can interfere. The browser only ever talks to our own
+// domain (/.netlify/functions/subscribe), which is never blocked.
+//
+// The subscriber lands in the form's group, which triggers the existing
+// "Simple welcome email" automation that delivers the 50-prompts PDF. No API key,
+// no env vars, no account config required.
+
+const ACCOUNT = '1152344';
+const FORM_ID = '188984409690474468';
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-function json(code, body) {
-  return { statusCode: code, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+const BROWSERISH_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept': '*/*',
+  'Referer': 'https://invata-ai.com/',
+  'Accept-Language': 'ro-RO,ro;q=0.9,en;q=0.8'
+};
+
+function uuid() {
+  if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+}
+
+// MailerLite answers in JSONP: /**/mlWebformSubmitted({...}); — pull out the JSON.
+function parseJsonp(text) {
+  const m = text.match(/\(([\s\S]*)\)\s*;?\s*$/);
+  if (!m) return null;
+  try { return JSON.parse(m[1]); } catch (e) { return null; }
 }
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'Method not allowed' });
+  const headers = { 'Content-Type': 'application/json' };
 
-  const key = process.env.MAILERLITE_API_KEY;
-  if (!key) return json(500, { ok: false, error: 'Serviciu neconfigurat.' });
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
+  }
 
-  let email;
+  let email = '';
   try {
     email = (JSON.parse(event.body || '{}').email || '').trim().toLowerCase();
-  } catch (e) {
-    return json(400, { ok: false, error: 'Cerere invalidă.' });
-  }
-  if (!EMAIL_RE.test(email)) return json(400, { ok: false, error: 'Adresă de email invalidă.' });
+  } catch (e) { /* handled below */ }
 
-  const H = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Accept: 'application/json' };
+  if (!EMAIL_RE.test(email)) {
+    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Adresă de email invalidă.' }) };
+  }
+
+  const base = `https://assets.mailerlite.com/jsonp/${ACCOUNT}/forms/${FORM_ID}`;
+
+  // Best-effort: register a form "view" so MailerLite's form stats stay sane.
+  // Never let this block the actual signup.
+  try {
+    await fetch(`${base}/takel?cache=${Date.now()}${Math.floor(Math.random() * 1e6)}`, { headers: BROWSERISH_HEADERS });
+  } catch (e) { /* ignore */ }
+
+  const params = new URLSearchParams({
+    callback: 'mlWebformSubmitted',
+    'fields[email]': email,
+    'ml-submit': '1',
+    anticsrf: 'true',
+    ajax: '1',
+    guid: uuid(),
+    _: String(Date.now())
+  });
 
   try {
-    // Resolve the group id (env override, else look up by name — robust to dash/case)
-    let groupId = process.env.MAILERLITE_GROUP_ID;
-    if (!groupId) {
-      const gr = await fetch(API + '/groups?limit=100', { headers: H });
-      if (!gr.ok) return json(502, { ok: false, error: 'Nu am putut verifica grupul.' });
-      const gd = await gr.json();
-      const groups = gd.data || [];
-      // normalize: lowercase, unify every dash variant to "-", collapse spaces
-      const norm = (s) => (s || '').toLowerCase().replace(/[‒-―−]/g, '-').replace(/\s+/g, ' ').trim();
-      const target = norm(GROUP_NAME);
-      const g =
-        groups.find((x) => norm(x.name) === target) ||
-        groups.find((x) => norm(x.name).includes('exit intent'));
-      if (!g) return json(500, { ok: false, error: 'Grupul nu a fost găsit.' });
-      groupId = g.id;
+    const r = await fetch(`${base}/subscribe?${params.toString()}`, { headers: BROWSERISH_HEADERS });
+    const data = parseJsonp(await r.text());
+
+    if (data && data.success === true) {
+      return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
     }
 
-    // Upsert subscriber + assign to group (fires the "joins group" automation)
-    const sr = await fetch(API + '/subscribers', {
-      method: 'POST',
-      headers: H,
-      body: JSON.stringify({ email, groups: [groupId] }),
-    });
-    if (sr.status >= 200 && sr.status < 300) return json(200, { ok: true });
-
-    const err = await sr.json().catch(() => ({}));
-    return json(502, { ok: false, error: err.message || 'Nu am putut înregistra adresa.' });
-  } catch (e) {
-    return json(502, { ok: false, error: 'Eroare de rețea. Încearcă din nou.' });
+    // Surface MailerLite's own validation message if there is one.
+    let msg = 'Nu am putut să te abonez. Mai încearcă o dată.';
+    const fieldErr = data && data.errors && data.errors.fields && data.errors.fields.email;
+    if (Array.isArray(fieldErr) && fieldErr.length) msg = 'Adresă de email invalidă.';
+    console.error('MailerLite subscribe not successful', r.status, JSON.stringify(data));
+    return { statusCode: 422, headers, body: JSON.stringify({ error: msg }) };
+  } catch (err) {
+    console.error('Subscribe request failed', err);
+    return { statusCode: 502, headers, body: JSON.stringify({ error: 'Nu am putut să te abonez. Mai încearcă o dată.' }) };
   }
 };

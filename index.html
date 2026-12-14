@@ -369,12 +369,8 @@
     .leadmagnet-trust { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.3rem; }
     .leadmagnet-success { display: none; padding: 0.85rem 1rem; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 0.88rem; text-align: center; }
     .leadmagnet-success.show { display: block; }
-    /* Fallback button — shown only if the MailerLite JS embed is blocked (e.g. mobile content blockers) */
-    .leadmagnet-fallback { display: none; flex-direction: column; gap: 0.3rem; background: var(--primary); color: #fff; padding: 1.4rem 1.5rem; border-radius: var(--radius); text-decoration: none; text-align: center; transition: all 0.2s; }
-    .leadmagnet-fallback.show { display: flex; }
-    .leadmagnet-fallback:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,64,175,0.3); }
-    .leadmagnet-fallback strong { color: #fff; font-size: 1.02rem; font-weight: 800; }
-    .leadmagnet-fallback span { color: #dbeafe; font-size: 0.85rem; }
+    .leadmagnet-error { display: none; font-size: 0.8rem; color: #b91c1c; margin-top: 0.1rem; }
+    .leadmagnet-error.show { display: block; }
     @media (max-width: 768px) {
       .leadmagnet-card { grid-template-columns: 1fr; padding: 2rem; gap: 1.5rem; }
     }
@@ -895,20 +891,16 @@
         </ul>
       </div>
       <div class="leadmagnet-right">
-        <!-- MailerLite Form Embed -->
-        <div class="ml-embedded" data-form="EYQS9u"></div>
-        <!-- End MailerLite Form Embed -->
-        <!-- Fallback: revealed by JS below if the MailerLite script is blocked (e.g. iOS content blockers) -->
-        <a id="leadmagnet-fallback" class="leadmagnet-fallback" href="https://preview.mailerlite.io/forms/1152344/188984409690474468/share">
-          <strong>Primește cele 50 de prompturi →</strong>
-          <span>Îți lași emailul și primești PDF-ul pe loc.</span>
-        </a>
-        <noscript>
-          <a class="leadmagnet-fallback" style="display:flex" href="https://preview.mailerlite.io/forms/1152344/188984409690474468/share">
-            <strong>Primește cele 50 de prompturi →</strong>
-            <span>Îți lași emailul și primești PDF-ul pe loc.</span>
-          </a>
-        </noscript>
+        <form id="lm-form" class="leadmagnet-form" novalidate>
+          <label class="leadmagnet-label" for="lm-email">Emailul tău</label>
+          <input id="lm-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="nume@exemplu.ro" required>
+          <button id="lm-submit" class="btn-newsletter" type="submit">Trimite-mi cele 50 de prompturi →</button>
+          <p id="lm-error" class="leadmagnet-error" role="alert"></p>
+          <p class="leadmagnet-trust">Fără spam. Te dezabonezi oricând.</p>
+        </form>
+        <div id="lm-success" class="leadmagnet-success">
+          <strong>Gata! 🎉</strong> Verifică-ți emailul — PDF-ul cu cele 50 de prompturi vine în primul mesaj. Dacă nu-l vezi în câteva minute, uită-te și în Promotions sau Spam.
+        </div>
       </div>
     </div>
   </div>
@@ -1525,26 +1517,56 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
     try { if (window.iaMetaTrack) window.iaMetaTrack('Lead'); } catch (e2) {}
   }, true);
 </script>
-<!-- Lead-magnet fallback: reveal a direct signup button if the MailerLite embed didn't render (blocked script) -->
+<!-- Lead-magnet signup: posts to our own domain (/.netlify/functions/subscribe),
+     so it works even when content blockers strip MailerLite's script. -->
 <script>
   (function () {
-    function embedRendered() {
-      return !!document.querySelector('.leadmagnet-right .ml-embedded form, .leadmagnet-right .ml-embedded .ml-form-embedWrapper');
-    }
-    function run() {
-      var fb = document.getElementById('leadmagnet-fallback');
-      if (!fb) return;
-      if (embedRendered()) { fb.classList.remove('show'); return; }
-      fb.classList.add('show');
-      var wrap = document.querySelector('.leadmagnet-right .ml-embedded');
-      if (wrap && window.MutationObserver) {
-        var obs = new MutationObserver(function () {
-          if (embedRendered()) { fb.classList.remove('show'); obs.disconnect(); }
+    var form = document.getElementById('lm-form');
+    if (!form) return;
+    var email = document.getElementById('lm-email');
+    var btn = document.getElementById('lm-submit');
+    var ok = document.getElementById('lm-success');
+    var err = document.getElementById('lm-error');
+    var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    var btnText = btn.textContent;
+
+    function showError(msg) { err.textContent = msg; err.classList.add('show'); }
+    function clearError() { err.textContent = ''; err.classList.remove('show'); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearError();
+      var val = (email.value || '').trim();
+      if (!EMAIL_RE.test(val)) { showError('Introdu o adresă de email validă.'); email.focus(); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Se trimite…';
+
+      fetch('/.netlify/functions/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: val })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: r.ok, data: data };
         });
-        obs.observe(wrap, { childList: true, subtree: true });
-      }
-    }
-    window.addEventListener('load', function () { setTimeout(run, 2500); });
+      }).then(function (res) {
+        if (res.ok) {
+          form.style.display = 'none';
+          ok.classList.add('show');
+          try { gtag('event', 'generate_lead', { event_category: 'newsletter' }); } catch (e1) {}
+          try { if (window.iaMetaTrack) window.iaMetaTrack('Lead'); } catch (e2) {}
+        } else {
+          showError((res.data && res.data.error) || 'Ceva n-a mers. Mai încearcă o dată.');
+          btn.disabled = false;
+          btn.textContent = btnText;
+        }
+      }).catch(function () {
+        showError('Conexiune eșuată. Mai încearcă o dată.');
+        btn.disabled = false;
+        btn.textContent = btnText;
+      });
+    });
   })();
 </script>
 </body>
