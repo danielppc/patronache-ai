@@ -54,6 +54,8 @@ after the robot (the anchor), so the model keeps the look. If one drifts
 | ai-pentru-manageri | briefcase | powder-blue | cover-manageri.jpg |
 | email-profesional-cu-ai | envelope + sparkle | peach | cover-email.jpg |
 | cum-scrii-prompturi-mai-bune | text input box + cursor | lavender | cover-prompturi.jpg |
+| cele-mai-bune-instrumente-ai-gratuite | open toolbox with tools | cream | cover-instrumente.jpg |
+| cele-mai-bune-cursuri-ai-gratuite | graduation cap (mortarboard) + tassel | powder-blue | cover-cursuri.jpg |
 
 ## Processing a capture into the repo
 
