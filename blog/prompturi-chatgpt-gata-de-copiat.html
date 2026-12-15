@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompturi ChatGPT care chiar funcționează: 12 tehnici gata de copiat | Învață AI</title>
+  <meta name="description" content="12 prompturi ChatGPT gata de copiat, în română — nu șabloane de completat, ci tehnici care schimbă cum îți răspunde AI-ul. Cu explicații și cum să le adaptezi.">
+  <link rel="canonical" href="https://invata-ai.com/blog/prompturi-chatgpt-gata-de-copiat.html">
+  <meta property="og:title" content="Prompturi ChatGPT care chiar funcționează: 12 tehnici gata de copiat">
+  <meta property="og:description" content="Nu șabloane de completat, ci 12 tehnici gata de copiat care schimbă cum îți răspunde ChatGPT. În română, cu explicații.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://invata-ai.com/blog/prompturi-chatgpt-gata-de-copiat.html">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:image" content="https://invata-ai.com/blog/img/cover-prompturi-copiat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://invata-ai.com/blog/img/cover-prompturi-copiat.jpg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Prompturi ChatGPT care chiar funcționează: 12 tehnici gata de copiat",
+    "description": "Nu șabloane de completat, ci 12 tehnici gata de copiat care schimbă cum îți răspunde ChatGPT. În română, cu explicații și cum să le adaptezi.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "inLanguage": "ro",
+    "author": { "@type": "Person", "name": "Daniel Lupu" },
+    "publisher": { "@type": "Organization", "name": "Învață AI", "url": "https://invata-ai.com" },
+    "image": "https://invata-ai.com/blog/img/cover-prompturi-copiat.jpg",
+    "mainEntityOfPage": "https://invata-ai.com/blog/prompturi-chatgpt-gata-de-copiat.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Pot folosi prompturile astea cuvânt cu cuvânt?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Da, le poți copia exact așa cum sunt — de aceea le-am scris să funcționeze imediat. Dar ele dau cel mai bun rezultat când înlocuiești partea dintre [paranteze] cu situația ta reală și adaugi context. Un prompt e un punct de pornire pentru o conversație, nu o formulă magică: dacă primul răspuns nu e perfect, corectează-l din câteva cuvinte în loc să o iei de la capăt." }
+      },
+      {
+        "@type": "Question",
+        "name": "Funcționează doar în ChatGPT sau și în Claude și Gemini?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Funcționează în oricare dintre ele. Prompturile de aici nu depind de un anumit asistent — sunt tehnici de comunicare cu AI-ul, nu trucuri pentru un singur produs. Le poți folosi la fel de bine în ChatGPT, Claude, Gemini sau Microsoft Copilot." }
+      },
+      {
+        "@type": "Question",
+        "name": "Care e diferența față de cele 50 de prompturi din PDF?",
+        "acceptedAnswer": { "@type": "Answer", "text": "PDF-ul cu 50 de prompturi conține șabloane gata de completat pentru sarcini concrete de muncă — emailuri, ședințe, rapoarte, research. Articolul ăsta e altceva: tehnici care schimbă felul în care AI-ul îți răspunde, indiferent de sarcină (să-ți pună întrebări, să-ți arate raționamentul, să-ți critice ideea). Cele două se completează: tehnicile de aici fac ca orice șablon din PDF să meargă și mai bine." }
+      },
+      {
+        "@type": "Question",
+        "name": "De ce răspunsurile mele de la ChatGPT sunt generice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Aproape mereu pentru că promptul a fost prea scurt și prea vag. AI-ul îți dă un răspuns mediu pentru o cerere medie. Soluția nu e un cuvânt magic, ci să-i dai context (cine ești, care e situația), să-i spui exact ce format vrei și să-l pui să-ți ceară lămuriri înainte să răspundă. Majoritatea tehnicilor din acest articol fac exact asta." }
+      }
+    ]
+  }
+  </script>
+  <!-- Consent Mode v2 — implicit refuzat până la alegerea utilizatorului -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (localStorage.getItem('ia_consent') === 'granted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted', ad_user_data: 'granted',
+          ad_personalization: 'granted', analytics_storage: 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script src="/consent.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --primary: #1e40af; --dark: #0f172a; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --light: #f8fafc; --accent: #7c3aed; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.75; background: #fff; }
+    nav { border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 10; }
+    .nav-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo img { height: 30px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+    article { max-width: 760px; margin: 0 auto; padding: 3.5rem 2rem 4rem; }
+    .post-hero { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 626; object-fit: cover; border-radius: 16px; margin-bottom: 2rem; background: #f1f5f9; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    h1 { font-size: 2.2rem; font-weight: 900; color: var(--dark); letter-spacing: -1px; line-height: 1.2; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.45rem; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; margin: 2.5rem 0 1rem; }
+    p, li { font-size: 1.02rem; margin-bottom: 1.1rem; }
+    ul, ol { padding-left: 1.4rem; margin-bottom: 1.1rem; }
+    li { margin-bottom: 0.4rem; }
+    a { color: var(--primary); }
+    strong { color: var(--dark); }
+    h3 { font-size: 1.12rem; font-weight: 800; color: var(--dark); margin: 1.75rem 0 0.5rem; }
+    .prompt { border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.3rem; margin: 1.25rem 0; }
+    .prompt h3 { margin: 0 0 0.3rem; }
+    .prompt .when { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.7rem; }
+    .prompt-text { background: var(--light); border: 1px dashed #cbd5e1; border-radius: 8px; padding: 0.85rem 1rem; font-size: 0.93rem; color: var(--dark); white-space: pre-wrap; line-height: 1.6; margin: 0; }
+    .prompt .tweak { font-size: 0.88rem; color: var(--muted); margin: 0.6rem 0 0; }
+    .num { color: var(--accent); font-weight: 900; }
+    .faq h3 { margin-top: 1.6rem; }
+    .faq p { color: var(--text); }
+    .warn-box { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; font-size: 0.95rem; color: #78350f; }
+    .tip-box { background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; font-size: 0.95rem; color: #1e3a5f; }
+    .cta-box { background: linear-gradient(120deg,#2563eb,#7c3aed); color: #fff; border-radius: 16px; padding: 1.9rem 1.7rem; margin: 2.25rem 0; text-align: center; }
+    .cta-box h3 { color: #fff; font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing: -0.3px; }
+    .cta-box p { color: #e0e7ff; font-size: 0.97rem; margin-bottom: 1.1rem; }
+    .cta-box a { display: inline-block; background: #fff; color: #1e3a8a; font-weight: 800; padding: 0.8rem 1.7rem; border-radius: 10px; text-decoration: none; font-size: 0.98rem; }
+    .author { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+    .related-wrap { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.75rem; }
+    .related-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 1rem; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .related-card { display: block; border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; text-decoration: none; transition: all 0.2s; }
+    .related-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,23,42,0.08); border-color: #c7d2fe; }
+    .related-card b { display: block; color: var(--dark); font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.35rem; }
+    .related-card span { font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+    footer { background: var(--dark); color: #94a3b8; padding: 2.5rem 2rem; text-align: center; font-size: 0.85rem; }
+    footer img { height: 30px; margin-bottom: 1rem; }
+    footer a { color: #93c5fd; text-decoration: none; }
+    @media (max-width: 640px) { h1 { font-size: 1.7rem; } article { padding-top: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo"><img src="/logo.png" alt="Învață AI"></a>
+      <ul class="nav-links">
+        <li><a href="/">Acasă</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/activare.html">Intră gratuit</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article>
+    <img class="post-hero" src="/blog/img/cover-prompturi-copiat.jpg" alt="Ilustrație: o fereastră de chat cu o pictogramă de copiere și o steluță" width="1200" height="626">
+    <div class="meta">Blog · 15 decembrie 2026 · 9 min de citit · de Daniel Lupu</div>
+    <h1>Prompturi ChatGPT care chiar funcționează: 12 tehnici gata de copiat</h1>
+
+    <p>Cele mai multe liste de prompturi îți dau șabloane pentru sarcini: „scrie un email", „fă un rezumat", „creează o postare". Utile — și avem și noi un pachet întreg de genul ăsta (mai jos). Dar nu asta face diferența între cineva care scoate răspunsuri mediocre din ChatGPT și cineva care scoate răspunsuri pe care chiar le folosește.</p>
+
+    <p>Diferența o fac câteva <strong>tehnici</strong> — prompturi care nu rezolvă o sarcină anume, ci schimbă <em>felul în care AI-ul îți răspunde</em>: îl pun să-ți ceară lămuriri, să-ți arate raționamentul, să-ți atace ideea, să-ți dea mai multe variante. Le poți lipi peste orice altceva faci. Astea sunt cele 12 pe care le folosesc cel mai des, fiecare cu când o folosești și cum o adaptezi.</p>
+
+    <div class="tip-box">💡 <strong>Cum citești lista.</strong> Fiecare prompt e gata de copiat. Ce vezi între <strong>[paranteze]</strong> înlocuiești cu situația ta. Și nu te opri la primul răspuns — dacă nu e perfect, corectează-l din câteva cuvinte („mai scurt", „alt ton", „dă-mi 3 variante"). Conversația e instrumentul, nu un singur mesaj.</div>
+
+    <h2>Ca să-ți dea răspunsuri mai bune</h2>
+
+    <div class="prompt">
+      <h3><span class="num">1.</span> Pune-mi întrebări înainte să răspunzi</h3>
+      <p class="when">Când cererea ta e complexă și vrei un răspuns pe situația ta, nu unul generic.</p>
+      <p class="prompt-text">Înainte să-mi răspunzi, pune-mi 3-5 întrebări de care ai nevoie ca să-mi dai cel mai bun răspuns posibil. Abia după ce îți răspund, treci la rezolvare.</p>
+      <p class="tweak">De ce funcționează: forțezi AI-ul să adune context în loc să ghicească. E cel mai simplu mod de a trece de la răspunsuri medii la răspunsuri potrivite.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">2.</span> Dă-mi 5 variante, apoi alege</h3>
+      <p class="when">Când primul răspuns e „ok", dar simți că se poate mai bine.</p>
+      <p class="prompt-text">Dă-mi 5 variante diferite pentru [ce ai nevoie]. Apoi spune-mi care e cea mai bună și de ce.</p>
+      <p class="tweak">Primul răspuns al AI-ului e rar și cel mai bun. Cerând variante, îl scoți din zona de confort — și adesea a treia sau a patra e cea pe care o folosești.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">3.</span> Arată-ți raționamentul</h3>
+      <p class="when">Când răspunsul contează și vrei să poți verifica cum a ajuns la el.</p>
+      <p class="prompt-text">Explică-mi pas cu pas cum ai ajuns la concluzia asta, nu doar rezultatul final. Vreau să văd raționamentul.</p>
+      <p class="tweak">Când vezi pașii, prinzi mai ușor unde a greșit sau unde a presupus ceva. În plus, înveți — nu primești doar un răspuns, ci și logica din spate.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">4.</span> Spune-mi când nu ești sigur</h3>
+      <p class="when">Mereu, dar mai ales când lucrezi cu cifre, date sau informații pe care te bazezi.</p>
+      <p class="prompt-text">Când ceva e incert sau te bazezi pe o presupunere, marchează explicit acest lucru. Nu completa cu informație inventată — mai bine spune-mi că nu știi.</p>
+      <p class="tweak">AI-ul inventează cu convingere (se numește „halucinație"). Promptul ăsta nu elimină problema complet, dar te ajută să vezi unde să fii atent.</p>
+    </div>
+
+    <h2>Ca să scrie mai bine</h2>
+
+    <div class="prompt">
+      <h3><span class="num">5.</span> Scoate clișeele</h3>
+      <p class="when">Când textul sună a „scris de AI" — plin de „în peisajul actual" și „soluții inovatoare".</p>
+      <p class="prompt-text">Rescrie textul de mai jos fără clișee, fără limbaj corporate și fără fraze de umplutură. Vreau să sune a om, direct și clar.
+
+[lipește textul]</p>
+      <p class="tweak">Adaugă „păstrează sensul și informația, schimbă doar felul în care sună" dacă vrei să nu-ți piardă conținutul.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">6.</span> Scrie ca mine, nu ca un robot</h3>
+      <p class="when">Când vrei ca textele AI să semene cu felul tău de a scrie.</p>
+      <p class="prompt-text">Îți dau mai jos 2-3 texte scrise de mine. Analizează-mi stilul — ton, lungimea frazelor, cuvintele pe care le folosesc — apoi scrie [ce ai nevoie] în același stil.
+
+[lipește exemplele tale]</p>
+      <p class="tweak">Cu cât îi dai exemple mai reprezentative, cu atât te imită mai bine. Salvează-ți un „profil de stil" și refolosește-l.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">7.</span> Rezumă-ți răspunsul într-o propoziție</h3>
+      <p class="when">După un răspuns lung, când vrei esența pe care o poți repeta cuiva.</p>
+      <p class="prompt-text">Rezumă tot ce mi-ai spus într-o singură propoziție pe care aș putea-o spune unui coleg pe hol.</p>
+      <p class="tweak">E și un test de claritate: dacă AI-ul nu poate rezuma în o propoziție, de multe ori nici răspunsul lung nu era chiar atât de clar.</p>
+    </div>
+
+    <h2>Ca să gândești mai bine (nu doar să primești text)</h2>
+
+    <div class="prompt">
+      <h3><span class="num">8.</span> Critică-mi ideea ca un sceptic</h3>
+      <p class="when">Înainte să trimiți o propunere, să iei o decizie sau să apeși „publică".</p>
+      <p class="prompt-text">Fii avocatul diavolului. Găsește cele mai slabe puncte ale ideii de mai jos, ce aș putea trece cu vederea și cum ar putea să dea greș. Fii direct, nu politicos.
+
+[ideea ta]</p>
+      <p class="tweak">AI-ul are tendința să te laude. Promptul ăsta îl obligă să fie util: îți arată găurile cât mai e timp să le repari.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">9.</span> Răspunde din rolul lui [X]</h3>
+      <p class="when">Când vrei o perspectivă anume — a unui client, a unui recrutor, a unui specialist.</p>
+      <p class="prompt-text">Răspunde ca [un recrutor exigent / un client sceptic / un avocat]. Cum ai reacționa la [textul / ideea de mai jos] și ce ți-ar lipsi?
+
+[detalii]</p>
+      <p class="tweak">„Rolul" schimbă complet răspunsul. E cel mai rapid mod de a testa cum sună ceva pentru persoana care contează de fapt.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">10.</span> Ce nu te-am întrebat și ar trebui?</h3>
+      <p class="when">Când intri într-un subiect nou și nu știi ce nu știi.</p>
+      <p class="prompt-text">Ce întrebări importante despre [subiect] ar fi trebuit să-ți pun și nu ți le-am pus? Răspunde-le tu, pe scurt.</p>
+      <p class="tweak">Scoate la lumină punctele oarbe. De multe ori, cel mai valoros lucru nu e răspunsul la întrebarea ta, ci întrebarea care nu ți-a trecut prin cap.</p>
+    </div>
+
+    <h2>Ca să înveți, nu doar să rezolvi</h2>
+
+    <div class="prompt">
+      <h3><span class="num">11.</span> Fii profesorul meu, nu asistentul</h3>
+      <p class="when">Când vrei să înțelegi ceva, nu doar să primești răspunsul de-a gata.</p>
+      <p class="prompt-text">Nu-mi da direct răspunsul. Ghidează-mă cu întrebări, pas cu pas, până ajung singur la el. Dacă greșesc, corectează-mă și explică-mi de ce.</p>
+      <p class="tweak">Inversează relația: din „mașină de răspunsuri", AI-ul devine un tutore răbdător. E felul în care chiar reții ceva.</p>
+    </div>
+
+    <div class="prompt">
+      <h3><span class="num">12.</span> Explică-mi pe două niveluri</h3>
+      <p class="when">Când dai peste un termen sau un subiect nou și vrei să-l prinzi repede.</p>
+      <p class="prompt-text">Explică-mi [subiect] de două ori: întâi ca unui copil de 12 ani, apoi ca unui profesionist din domeniu. La final, dă-mi o analogie care să mi-l fixeze în minte.</p>
+      <p class="tweak">Primul nivel îți dă intuiția, al doilea îți dă profunzimea. Analogia e cârligul care te face să ții minte.</p>
+    </div>
+
+    <div class="warn-box">⚠️ <strong>Două reguli care rămân valabile oricât de bun ar fi promptul.</strong> Nu pune în chat date sensibile — parole, date personale ale clienților, informații confidențiale. Și verifică mereu ce contează: cifre, surse, date juridice. AI-ul e un asistent foarte bun, dar tu rămâi cel care decide și semnează.</div>
+
+    <h2>De unde vine diferența reală</h2>
+    <p>Dacă vrei un singur lucru de reținut: nu există un „prompt magic". Există o formulă — <strong>obiectiv, context, limite, format</strong> — și obiceiul de a continua conversația în loc să te mulțumești cu primul răspuns. Tehnicile de mai sus sunt scurtături care aplică exact asta. Dacă vrei să înțelegi formula din spatele lor, ți-am explicat-o aici: <a href="/blog/cum-scrii-prompturi-mai-bune.html">cum scrii prompturi mai bune</a>.</p>
+
+    <div class="cta-box">
+      <h3>Vrei și șabloanele pentru muncă? Ia-le gratuit (PDF)</h3>
+      <p>Tehnicile de mai sus merg peste orice. Pe lângă ele, am strâns 50 de prompturi gata de completat pentru muncă — emailuri, ședințe, research, rapoarte — într-un PDF. Îți lași emailul și îl primești pe loc.</p>
+      <a href="/#newsletter">Primește cele 50 de prompturi →</a>
+    </div>
+
+    <h2>Întrebări frecvente</h2>
+    <div class="faq">
+      <h3>Pot folosi prompturile astea cuvânt cu cuvânt?</h3>
+      <p>Da, le poți copia exact așa cum sunt — de aceea le-am scris să funcționeze imediat. Dar ele dau cel mai bun rezultat când înlocuiești partea dintre [paranteze] cu situația ta reală și adaugi context. Un prompt e un punct de pornire pentru o conversație, nu o formulă magică: dacă primul răspuns nu e perfect, corectează-l din câteva cuvinte în loc să o iei de la capăt.</p>
+      <h3>Funcționează doar în ChatGPT sau și în Claude și Gemini?</h3>
+      <p>Funcționează în oricare dintre ele. Prompturile de aici nu depind de un anumit asistent — sunt tehnici de comunicare cu AI-ul, nu trucuri pentru un singur produs. Le poți folosi la fel de bine în ChatGPT, Claude, Gemini sau Microsoft Copilot.</p>
+      <h3>Care e diferența față de cele 50 de prompturi din PDF?</h3>
+      <p>PDF-ul cu 50 de prompturi conține șabloane gata de completat pentru sarcini concrete de muncă — emailuri, ședințe, rapoarte, research. Articolul ăsta e altceva: tehnici care schimbă felul în care AI-ul îți răspunde, indiferent de sarcină (să-ți pună întrebări, să-ți arate raționamentul, să-ți critice ideea). Cele două se completează: tehnicile de aici fac ca orice șablon din PDF să meargă și mai bine.</p>
+      <h3>De ce răspunsurile mele de la ChatGPT sunt generice?</h3>
+      <p>Aproape mereu pentru că promptul a fost prea scurt și prea vag. AI-ul îți dă un răspuns mediu pentru o cerere medie. Soluția nu e un cuvânt magic, ci să-i dai context (cine ești, care e situația), să-i spui exact ce format vrei și să-l pui să-ți ceară lămuriri înainte să răspundă. Majoritatea tehnicilor din acest articol fac exact asta.</p>
+    </div>
+
+    <div class="author">
+      <span>Scris de <strong>Daniel Lupu</strong> — creatorul cursului <a href="/">Învață AI</a>: 40 de lecții practice de AI, în limba română.</span>
+    </div>
+    <div class="related-wrap">
+      <div class="related-title">Citește și</div>
+      <div class="related-grid">
+        <a class="related-card" href="/blog/cum-scrii-prompturi-mai-bune.html">
+          <b>Cum scrii prompturi mai bune</b>
+          <span>Formula în 4 pași din spatele tuturor prompturilor de aici.</span>
+        </a>
+        <a class="related-card" href="/blog/cum-sa-folosesti-chatgpt.html">
+          <b>Cum să folosești ChatGPT</b>
+          <span>Ghid pas cu pas pentru începători — de la cont la primul răspuns bun.</span>
+        </a>
+        <a class="related-card" href="/blog/cele-mai-bune-instrumente-ai-gratuite.html">
+          <b>Cele mai bune instrumente AI gratuite</b>
+          <span>Uneltele care merită, pe categorii — toate cu plan gratuit real.</span>
+        </a>
+        <a class="related-card" href="/blog/chatgpt-vs-claude-vs-gemini.html">
+          <b>ChatGPT vs Claude vs Gemini</b>
+          <span>Care ți se potrivește? Comparație pe limba noastră, fără jargon.</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <img src="/logo-white.png" alt="Învață AI">
+    <p><a href="/">Acasă</a> · <a href="/blog/">Blog</a> · <a href="/termeni.html">Termeni</a> · <a href="/confidentialitate.html">Confidențialitate</a></p>
+    <p style="margin-top:0.75rem;">© 2026 Învață AI</p>
+  </footer>
+</body>
+</html>
