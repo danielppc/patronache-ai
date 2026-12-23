@@ -3152,7 +3152,12 @@ function answerQuiz(idx, correct, lessonId) {
 // GA4 — course engagement tracking (consent-gated via gtag)
 // ─────────────────────────────────────────
 function iaTrack(name, params) {
-  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  try {
+    window.dataLayer = window.dataLayer || [];
+    var payload = { event: name };
+    if (params) { Object.keys(params).forEach(function (k) { payload[k] = params[k]; }); }
+    window.dataLayer.push(payload);
+  } catch (e) {}
 }
 function iaTrackOnce(key, name, params) {
   try {
