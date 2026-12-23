@@ -37,6 +37,35 @@ function parseJsonp(text) {
   try { return JSON.parse(m[1]); } catch (e) { return null; }
 }
 
+// Anti-spam layer (see also: MailerLite double opt-in, which is the real backbone).
+const ALLOWED_HOSTS = ['invata-ai.com', 'www.invata-ai.com'];
+function originAllowed(event) {
+  const h = event.headers || {};
+  const src = h.origin || h.referer || '';
+  if (!src) return false; // browsers send Origin on same-origin POST; missing = not a real form submit
+  try {
+    const host = new URL(src).hostname;
+    return ALLOWED_HOSTS.includes(host) || host.endsWith('.netlify.app') || host === 'localhost' || host === '127.0.0.1';
+  } catch (e) { return false; }
+}
+// Cloudflare Turnstile — only enforced if TURNSTILE_SECRET is configured (otherwise skipped).
+async function turnstileReject(event, body, headers) {
+  const secret = process.env.TURNSTILE_SECRET;
+  if (!secret) return null;
+  const token = (body.turnstileToken || '').trim();
+  if (!token) return { statusCode: 400, headers, body: JSON.stringify({ error: 'Verificare anti-robot lipsă.' }) };
+  try {
+    const h = event.headers || {};
+    const ip = String(h['x-nf-client-connection-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
+    const form = new URLSearchParams({ secret, response: token });
+    if (ip) form.set('remoteip', ip);
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+    const d = await r.json();
+    if (d && d.success) return null;
+  } catch (e) { /* fall through to reject */ }
+  return { statusCode: 403, headers, body: JSON.stringify({ error: 'Verificarea anti-robot a eșuat. Reîncearcă.' }) };
+}
+
 exports.handler = async (event) => {
   const headers = { 'Content-Type': 'application/json' };
 
@@ -44,11 +73,22 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  let email = '';
-  try {
-    email = (JSON.parse(event.body || '{}').email || '').trim().toLowerCase();
-  } catch (e) { /* handled below */ }
+  let body = {};
+  try { body = JSON.parse(event.body || '{}'); } catch (e) { /* handled below */ }
 
+  // 1) Honeypot: a filled hidden field means a bot. Pretend success, do nothing.
+  if (String(body.website || '').trim() !== '') {
+    return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+  }
+  // 2) Origin allowlist: block direct hits that don't come from our own pages.
+  if (!originAllowed(event)) {
+    return { statusCode: 403, headers, body: JSON.stringify({ error: 'Forbidden' }) };
+  }
+  // 3) Optional Turnstile check (inert until TURNSTILE_SECRET is set).
+  const ts = await turnstileReject(event, body, headers);
+  if (ts) return ts;
+
+  const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) {
     return { statusCode: 400, headers, body: JSON.stringify({ error: 'Adresă de email invalidă.' }) };
   }

@@ -61,6 +61,7 @@
       <form id="f">
         <label for="email">Adresa ta de email</label>
         <input id="email" name="email" type="email" placeholder="nume@email.com" autocomplete="email" spellcheck="false" required>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;opacity:0;" value="">
         <button id="btn" type="submit">Intră în curs →</button>
       </form>
       <div class="msg" id="msg"></div>
@@ -91,7 +92,7 @@
         const res = await fetch('/.netlify/functions/activate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: document.getElementById('email').value }),
+          body: JSON.stringify({ email: document.getElementById('email').value, website: document.getElementById('website').value }),
         });
         const data = await res.json();
         if (data.ok) {

@@ -46,17 +46,55 @@ async function captureEmail(email) {
   }
 }
 
+// Anti-spam layer (MailerLite double opt-in is the real backbone; these are defense-in-depth).
+const ALLOWED_HOSTS = ['invata-ai.com', 'www.invata-ai.com'];
+function originAllowed(event) {
+  const h = event.headers || {};
+  const src = h.origin || h.referer || '';
+  if (!src) return false;
+  try {
+    const host = new URL(src).hostname;
+    return ALLOWED_HOSTS.includes(host) || host.endsWith('.netlify.app') || host === 'localhost' || host === '127.0.0.1';
+  } catch (e) { return false; }
+}
+// Cloudflare Turnstile — only enforced if TURNSTILE_SECRET is configured (otherwise skipped).
+async function turnstileReject(event, body) {
+  const secret = process.env.TURNSTILE_SECRET;
+  if (!secret) return null;
+  const token = String(body.turnstileToken || '').trim();
+  if (!token) return json(400, { ok: false, error: 'Verificare anti-robot lipsă.' });
+  try {
+    const h = event.headers || {};
+    const ip = String(h['x-nf-client-connection-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
+    const form = new URLSearchParams({ secret, response: token });
+    if (ip) form.set('remoteip', ip);
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+    const d = await r.json();
+    if (d && d.success) return null;
+  } catch (e) { /* fall through */ }
+  return json(403, { ok: false, error: 'Verificarea anti-robot a eșuat. Reîncearcă.' });
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'Method not allowed' });
 
   const GATE_SECRET = process.env.GATE_SECRET;
   if (!GATE_SECRET) return json(500, { ok: false, error: 'Serverul nu e configurat. Scrie-ne la hello@invata-ai.com.' });
 
-  let email = '';
-  try {
-    email = String(JSON.parse(event.body || '{}').email || '').trim().toLowerCase();
-  } catch (e) { /* body invalid */ }
+  let body = {};
+  try { body = JSON.parse(event.body || '{}'); } catch (e) { /* body invalid */ }
 
+  // Honeypot: filled hidden field = bot. Grant the cookie (harmless) but skip MailerLite capture.
+  if (String(body.website || '').trim() !== '') {
+    return json(200, { ok: true }, accessCookie(GATE_SECRET));
+  }
+  // Origin allowlist: block direct hits that don't come from our own pages.
+  if (!originAllowed(event)) return json(403, { ok: false, error: 'Forbidden' });
+  // Optional Turnstile check (inert until TURNSTILE_SECRET is set).
+  const ts = await turnstileReject(event, body);
+  if (ts) return ts;
+
+  const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return json(400, { ok: false, error: 'Introdu o adresă de email validă.' });
 
   await captureEmail(email);

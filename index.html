@@ -894,6 +894,7 @@
         <form id="lm-form" class="leadmagnet-form" novalidate>
           <label class="leadmagnet-label" for="lm-email">Emailul tău</label>
           <input id="lm-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="nume@exemplu.ro" required>
+          <input id="lm-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;opacity:0;" value="">
           <button id="lm-submit" class="btn-newsletter" type="submit">Trimite-mi cele 50 de prompturi →</button>
           <p id="lm-error" class="leadmagnet-error" role="alert"></p>
           <p class="leadmagnet-trust">Fără spam. Te dezabonezi oricând.</p>
@@ -1411,6 +1412,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
       <p class="iep-sub">Accesează acum toate cele 40 de lecții, gratuit. Primești și pachetul de 50 de prompturi — cadou.</p>
       <form id="iep-formEl" novalidate>
         <input id="iep-email" class="iep-field" type="email" placeholder="Adresa ta de email" autocomplete="email" required>
+        <input id="iep-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;opacity:0;" value="">
         <button id="iep-cta" class="iep-cta" type="submit">Intră în curs →</button>
       </form>
       <div class="iep-err" id="iep-err"></div>
@@ -1473,7 +1475,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
     var email=(emailEl.value||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){emailEl.classList.add('err');emailEl.focus();return;}
     ctaEl.disabled=true; ctaEl.textContent='Se procesează…';
-    fetch('/.netlify/functions/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
+    fetch('/.netlify/functions/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:(document.getElementById('iep-website')||{}).value||''})})
       .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};},function(){return{ok:false,d:{}};});})
       .then(function(res){
         if(res.ok&&res.d&&res.d.ok){
@@ -1545,7 +1547,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
       fetch('/.netlify/functions/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: val })
+        body: JSON.stringify({ email: val, website: (document.getElementById('lm-website') || {}).value || '' })
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (data) {
           return { ok: r.ok, data: data };
