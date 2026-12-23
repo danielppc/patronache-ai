@@ -1454,7 +1454,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
     shown=true; try{sessionStorage.setItem('ia_pack_seen','1');}catch(e){}
     overlay.classList.add('open');
     setTimeout(function(){try{emailEl.focus();}catch(e){}},60);
-    try{gtag('event','exit_popup_shown',{event_category:'lead_magnet'});}catch(e){}
+    try{window.dataLayer.push({event:'exit_popup_shown'});}catch(e){}
   }
   function hide(dismiss){
     overlay.classList.remove('open');
@@ -1478,8 +1478,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
       .then(function(res){
         if(res.ok&&res.d&&res.d.ok){
           try{localStorage.setItem(SUB_KEY,'1');}catch(e){}
-          try{gtag('event','start_course',{event_category:'course',method:'exit_popup'});}catch(e){}
-          try{gtag('event','generate_lead',{event_category:'lead_magnet',method:'exit_popup'});}catch(e){}
+          try{window.dataLayer.push({event:'start_course',method:'exit_popup'});}catch(e){}
+          try{window.dataLayer.push({event:'generate_lead',method:'exit_popup'});}catch(e){}
           try{if(window.iaMetaTrack)window.iaMetaTrack('Lead',{content_name:'Acces curs gratuit'});}catch(e){}
           overlay.classList.add('done');
         }else{
@@ -1513,7 +1513,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="/activare"]') : null;
     if (!a) return;
-    try { gtag('event', 'start_course', { event_category: 'course' }); } catch (err) {}
+    try { window.dataLayer.push({ event: 'start_course', method: 'cta_click' }); } catch (err) {}
     try { if (window.iaMetaTrack) window.iaMetaTrack('Lead'); } catch (e2) {}
   }, true);
 </script>
@@ -1554,7 +1554,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
         if (res.ok) {
           form.style.display = 'none';
           ok.classList.add('show');
-          try { gtag('event', 'generate_lead', { event_category: 'newsletter' }); } catch (e1) {}
+          try { window.dataLayer.push({ event: 'generate_lead', method: 'newsletter' }); } catch (e1) {}
           try { if (window.iaMetaTrack) window.iaMetaTrack('Lead'); } catch (e2) {}
         } else {
           showError((res.data && res.data.error) || 'Ceva n-a mers. Mai încearcă o dată.');
