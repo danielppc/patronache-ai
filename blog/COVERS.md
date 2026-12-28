@@ -57,6 +57,7 @@ after the robot (the anchor), so the model keeps the look. If one drifts
 | cele-mai-bune-instrumente-ai-gratuite | open toolbox with tools | cream | cover-instrumente.jpg |
 | cele-mai-bune-cursuri-ai-gratuite | graduation cap (mortarboard) + tassel | powder-blue | cover-cursuri.jpg |
 | prompturi-chatgpt-gata-de-copiat | copy icon (two overlapping rounded rectangles) + sparkle | peach | cover-prompturi-copiat.jpg |
+| cum-se-schimba-munca-in-2027 | compass (circular dial + needle) | powder-blue | cover-munca-2027.jpg |
 
 ## Processing a capture into the repo
 
