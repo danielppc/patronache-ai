@@ -58,6 +58,9 @@ after the robot (the anchor), so the model keeps the look. If one drifts
 | cele-mai-bune-cursuri-ai-gratuite | graduation cap (mortarboard) + tassel | powder-blue | cover-cursuri.jpg |
 | prompturi-chatgpt-gata-de-copiat | copy icon (two overlapping rounded rectangles) + sparkle | peach | cover-prompturi-copiat.jpg |
 | cum-se-schimba-munca-in-2027 | compass (circular dial + needle) | powder-blue | cover-munca-2027.jpg |
+| nu-te-inlocuieste-ai | staircase going up with an arrow | peach | cover-inlocuieste.jpg |
+| paradoxul-ai-2027 | fingerprint | lavender | cover-paradox.jpg |
+| competente-ai-2027 | target / bullseye with an arrow in centre | cream | cover-competente.jpg |
 
 ## Processing a capture into the repo
 
