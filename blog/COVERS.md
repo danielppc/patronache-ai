@@ -61,6 +61,7 @@ after the robot (the anchor), so the model keeps the look. If one drifts
 | nu-te-inlocuieste-ai | staircase going up with an arrow | peach | cover-inlocuieste.jpg |
 | paradoxul-ai-2027 | fingerprint | lavender | cover-paradox.jpg |
 | competente-ai-2027 | target / bullseye with an arrow in centre | cream | cover-competente.jpg |
+| agenti-ai | small friendly robot holding a clipboard (ticked checklist) | peach | cover-agenti-ai.jpg |
 
 ## Processing a capture into the repo
 
